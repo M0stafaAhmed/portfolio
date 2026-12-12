@@ -36,12 +36,15 @@ with sync_playwright() as p:
         with browser.new_context(viewport={'width':1440,'height':900},reduced_motion='no-preference') as ctx:
             page=ctx.new_page();page.goto(BASE+'/')
             page.wait_for_function("Number(document.querySelector('.galaxy').dataset.frame)>4")
+            start=page.locator('.planet-security').get_attribute('style')
+            page.wait_for_function("start=>document.querySelector('.planet-security').getAttribute('style')!==start",arg=start)
             page.locator('.galaxy-motion').click()
             assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
             before=page.locator('.galaxy').get_attribute('data-frame');page.wait_for_timeout(250)
             assert page.locator('.galaxy').get_attribute('data-frame')==before
             page.locator('.galaxy-motion').click()
             page.wait_for_function("before=>Number(document.querySelector('.galaxy').dataset.frame)>Number(before)",arg=before)
+            page.locator('.galaxy-motion').click()
             page.locator('.planet-security').click()
             assert page.url.endswith('/expertise/#security')
 print('PASS: desktop and mobile, theme persistence, filter positive/negative, project navigation, no-JS content')
