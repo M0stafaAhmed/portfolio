@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "id": "nebula",
+      "file": "nebula.webp",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2212a.jpg",
+      "source_sha256": "b22cfa21de6fb27e52b503429f344e8f3c18995c4d5b7d571d06702faf376a57",
+      "sha256": "2e6bbc4ecb683ebccab1210045bd9cfddc73af5bf6ac58d2d832e982b1a49d02",
+      "bytes": 295144,
+      "width": 1920,
+      "height": 1110
+    },
+    {
+      "id": "night",
+      "file": "earth-night.webp",
+      "url": "https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg",
+      "source_sha256": "c16fd1bc096ab91a5c5265c6ff9847c43f489f2e2ee790ccdbcbd03251cf3a5a",
+      "sha256": "db71be5541c971f9b35a542f01015006e9a78f67237b2660f7e0e6baa2a47141",
+      "bytes": 42010,
+      "width": 1600,
+      "height": 800
+    },
+    {
+      "id": "stars",
+      "file": "milky-way.webp",
+      "url": "https://www.solarsystemscope.com/textures/download/2k_stars_milky_way.jpg",
+      "source_sha256": "ec2240e6f3784d962ab81609b228bfd470e87c86d1fed5e99134d4cd3de24239",
+      "sha256": "7a602e6fb79a5015c5f3729acb131de7fd9f1d51291d78eeff94234a62fff1f0",
+      "bytes": 22062,
+      "width": 1600,
+      "height": 800
+    },
+    {
+      "id": "horizon",
+      "file": "earth-horizon.webp",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2025/city-lights-glow-along-moonlit-waters/iss072e807123_th.jpg?crop=faces%2Cfocalpoint&fit=clip&h=480&w=720",
+      "source_sha256": "c848e603ca9b28ea15b352b438b116a99c7298f38a63ac03d685def5b324258a",
+      "sha256": "a78fb5d1a83d2c57b93e43756add1dbbf8cf4f036abee9f42c3771906e82e41f",
+      "bytes": 32028,
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "errors": []
+}
