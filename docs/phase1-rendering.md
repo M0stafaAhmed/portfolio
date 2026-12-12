@@ -16,3 +16,7 @@ HTML and CSS remain the primary site. Existing SVG and orbit controller remain t
 - Explicit pause persists even under OS reduced motion.
 - CI acquisition reports, checksum validation and preview deployment for resulting snapshot.
 - Visual review and GPU/frame budget remain Phase 2/3/5 requirements. A fallback render is not proof that WebGL succeeded on the owner device.
+
+## Acquisition evidence
+
+Run 49042796821 completed successfully. Asset snapshot commit `7f06154546c2e5840c84e87b1e15907b66286307` records all four successful downloads in `site/space/acquired.json` (391,244 optimized bytes total). The first workflow revision failed YAML parsing; commit `6d10bda383eb05564d1bd518bc7f7a5bd0dca0da` fixed it. Asset publish build passed both static suites, and Vercel preview reached READY. A dedicated software WebGL browser smoke now requires actual nontransparent rendered pixels, image decode, GLB mesh parsing and no-JS fallback. Actual owner-device hardware performance and visual approval remain outstanding.
