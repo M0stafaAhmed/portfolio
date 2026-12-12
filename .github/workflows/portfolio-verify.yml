@@ -1,0 +1,45 @@
+name: Portfolio V2 verification
+on:
+  push:
+    branches: ['development/portfolio-v2']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build and static contracts
+        run: |
+          node build.mjs
+          node --test tests/site.test.mjs
+      - name: Browser dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Matched baseline and candidate
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" d58640be2f59bfbb65b69b6ec18b560a7023d385
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-baseline" > /tmp/atlas-baseline.log 2>&1 &
+          python -m http.server 8766 --bind 127.0.0.1 --directory dist > /tmp/atlas-candidate.log 2>&1 &
+          for port in 8765 8766; do for attempt in {1..10}; do curl --fail --silent "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done; done
+          python tools/profile_portfolio.py http://127.0.0.1:8765/ --revision d58640be2f59bfbb65b69b6ec18b560a7023d385 --runs 3 --window-ms 6000 --output baseline.json
+          python tools/profile_portfolio.py http://127.0.0.1:8766/ --revision "$GITHUB_SHA" --runs 3 --window-ms 6000 --output candidate.json
+      - name: Browser acceptance
+        run: |
+          python -m http.server 8767 --bind 127.0.0.1 --directory dist > /tmp/atlas-browser.log 2>&1 &
+          for attempt in {1..10}; do curl --fail --silent http://127.0.0.1:8767/ >/dev/null && break; sleep 1; done
+          python tests/browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: portfolio-lab-results
+          path: |
+            baseline.json
+            candidate.json
+          if-no-files-found: warn

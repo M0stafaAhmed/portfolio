@@ -1,0 +1,1 @@
+(()=>{try{const value=localStorage.getItem("atlas-theme");if(value==="light"||value==="dark")document.documentElement.dataset.theme=value;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch{}})();

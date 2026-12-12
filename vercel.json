@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node build.mjs && node --test tests/site.test.mjs",
+  "outputDirectory": "dist",
+  "framework": null
+}
