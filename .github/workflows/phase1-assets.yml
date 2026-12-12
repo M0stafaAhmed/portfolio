@@ -1,0 +1,72 @@
+name: Phase 1 reviewed asset acquisition
+on:
+  push:
+    branches: ['development/portfolio-v2']
+    paths: ['tools/acquire-space.py', 'site/space/manifest.json', '.github/workflows/phase1-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-phase1-assets
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/development/portfolio-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --only-binary=:all: pillow==13.0.0
+      - run: python tools/acquire-space.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-space-images
+          path: asset-stage/
+          if-no-files-found: error
+  publish:
+    needs: acquire
+    if: github.ref == 'refs/heads/development/portfolio-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: reviewed-space-images
+          path: asset-stage
+      - name: Validate and stage only approved image outputs
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, shutil
+          root=pathlib.Path('site/space'); stage=pathlib.Path('asset-stage')
+          m=json.loads((root/'manifest.json').read_text()); r=json.loads((stage/'acquired.json').read_text())
+          allowed={a['id']:a for a in m['candidates']}
+          assert r['assets']
+          for a in r['assets']:
+              s=allowed[a['id']]
+              assert a['file']==s['file'] and a['url']==s['url']
+              b=(stage/a['file']).read_bytes()
+              assert len(b)==a['bytes']<=s['maxBytes'] and hashlib.sha256(b).hexdigest()==a['sha256']
+              assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+              (root/a['file']).write_bytes(b)
+          shutil.copyfile(stage/'acquired.json',root/'acquired.json')
+          PY
+          node build.mjs
+          node --test tests/site.test.mjs
+          git add -- site/space/acquired.json
+          for f in nebula.webp earth-night.webp milky-way.webp earth-horizon.webp; do
+            if test -f "site/space/$f"; then git add -- "site/space/$f"; fi
+          done
+      - name: Publish asset snapshot only to unchanged development head
+        run: |
+          set -eu
+          test "$(git ls-remote origin refs/heads/development/portfolio-v2 | cut -f1)" = "$GITHUB_SHA"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Import verified cinematic image snapshot"
+          git push origin HEAD:refs/heads/development/portfolio-v2

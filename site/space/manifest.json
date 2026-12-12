@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "threeRelease": "r180",
+  "threeCommit": "0af9729d0c143a86a1d725d6e2c3ad83301f3f34",
+  "pinned": [
+    {
+      "file": "earth-day.jpg",
+      "sha": "6cdcffea631a25e344e4ed68f3028fef1e554870",
+      "bytes": 463087,
+      "source": "https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
+      "mirror": "https://github.com/RTF22/Orrery/blob/6c81feb760cb36d7d83d1421aef257833ba9768e/assets-quellen/texturen/earth/albedo.jpg",
+      "credit": "Solar System Scope / INOVE",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "file": "tdrs.glb",
+      "sha": "09e24f6213e5f6691031a8e88966456105059b00",
+      "bytes": 96792,
+      "source": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20%28TDRS%29%20%28A%29/Tracking%20and%20Data%20Relay%20Satellites%20%28TDRS%29%20%28A%29.glb",
+      "credit": "NASA 3D Resources",
+      "license": "NASA media usage guidelines; repository describes assets as free and without copyright",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "file": "vendor/three.module.min.js",
+      "sha": "20d3c112761a519c7780a5ccc9f72a40937fa83b",
+      "source": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/build/three.module.min.js",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE"
+    },
+    {
+      "file": "vendor/three.core.min.js",
+      "sha": "70c40977daa0f6e1e312c6b58e9bfe49cb5a87a4",
+      "source": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/build/three.core.min.js",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE"
+    },
+    {
+      "file": "vendor/LICENSE",
+      "sha": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9",
+      "source": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE"
+    },
+    {
+      "file": "vendor/loaders/GLTFLoader.js",
+      "sha": "38f8c14fb500631f01d39cd54c202eefddcf0987",
+      "source": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/examples/jsm/loaders/GLTFLoader.js",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE"
+    },
+    {
+      "file": "vendor/utils/BufferGeometryUtils.js",
+      "sha": "c84dc7b2bbc99849373e17a6efae609e326f9536",
+      "source": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/examples/jsm/utils/BufferGeometryUtils.js",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mrdoob/three.js/blob/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/LICENSE"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "nebula",
+      "file": "nebula.webp",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2212a.jpg",
+      "source": "https://esawebb.org/images/weic2212a/",
+      "credit": "NASA, ESA, CSA, and STScI",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://esawebb.org/copyright/",
+      "maxWidth": 1920,
+      "maxBytes": 450000,
+      "changes": "Resized, WebP conversion and website color grading"
+    },
+    {
+      "id": "night",
+      "file": "earth-night.webp",
+      "url": "https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg",
+      "source": "https://www.solarsystemscope.com/textures/",
+      "credit": "Solar System Scope / INOVE",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "maxWidth": 1600,
+      "maxBytes": 220000,
+      "changes": "Resized and converted to WebP"
+    },
+    {
+      "id": "stars",
+      "file": "milky-way.webp",
+      "url": "https://www.solarsystemscope.com/textures/download/2k_stars_milky_way.jpg",
+      "source": "https://www.solarsystemscope.com/textures/",
+      "credit": "Solar System Scope / INOVE",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "maxWidth": 1600,
+      "maxBytes": 220000,
+      "changes": "Resized and converted to WebP"
+    },
+    {
+      "id": "horizon",
+      "file": "earth-horizon.webp",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2025/city-lights-glow-along-moonlit-waters/iss072e807123_th.jpg?crop=faces%2Cfocalpoint&fit=clip&h=480&w=720",
+      "source": "https://science.nasa.gov/earth/earth-observatory/city-lights-glow-along-moonlit-waters/",
+      "credit": "NASA / ISS Crew Earth Observations Facility and Earth Science and Remote Sensing Unit, Johnson Space Center (ISS072-E-807123)",
+      "license": "NASA media usage guidelines",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "maxWidth": 1600,
+      "maxBytes": 220000,
+      "changes": "Cropped source rendition, WebP conversion; conceptual horizon compositing"
+    }
+  ]
+}

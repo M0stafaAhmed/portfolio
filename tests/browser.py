@@ -16,8 +16,16 @@ with sync_playwright() as p:
                 assert page.locator('.featured-card').count()==4
                 assert page.locator('[data-satellite]').count()==2
                 page.screenshot(path=f'portfolio-screens/{viewport["width"]}-initial.png',full_page=True)
+                page.wait_for_function("Number(document.querySelector('.galaxy').dataset.frame)>2")
+                assert page.locator('.galaxy-motion').is_visible()
+                page.locator('.galaxy-motion').click()
                 assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
-                assert page.locator('.galaxy-motion').is_hidden()
+                page.reload()
+                assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
+                assert page.evaluate("document.querySelector('main').getBoundingClientRect().width >= innerWidth - 25")
+                assert page.locator('.asset-credit').is_visible()
+                assert page.evaluate("async()=>{const {GLTFLoader}=await import('/assets/space/vendor/loaders/GLTFLoader.js');const model=await new GLTFLoader().loadAsync('/assets/space/tdrs.glb');return model.scene.children.length>0}")
+                assert page.locator('.galaxy-core').get_attribute('data-core-renderer') in ('texture-css','webgl')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('.theme').click()
                 state=page.evaluate('document.documentElement.dataset.theme')
