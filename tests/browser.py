@@ -9,6 +9,9 @@ with sync_playwright() as p:
                 page.on('pageerror',lambda e: errors.append(str(e)))
                 page.goto(BASE+'/')
                 assert page.locator('h1').is_visible()
+                assert page.locator('.galaxy-core').is_visible()
+                assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
+                assert page.locator('.galaxy-motion').is_hidden()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('.theme').click()
                 state=page.evaluate('document.documentElement.dataset.theme')
@@ -22,7 +25,7 @@ with sync_playwright() as p:
                 page.locator('#project-search').fill('')
                 page.get_by_role('button',name='All',exact=True).click()
                 assert page.locator('#project-grid .project:visible').count()==9
-                page.get_by_role('link',name='0xFieldbook ↗').click()
+                page.get_by_role('link',name='0xFieldbook',exact=True).click()
                 assert page.locator('h1').inner_text()=='0xFieldbook'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
@@ -30,4 +33,15 @@ with sync_playwright() as p:
                 page=ctx.new_page();page.goto(BASE+'/projects/')
                 assert page.locator('#project-grid .project:visible').count()==9
                 assert page.locator('.filters').is_hidden()
+        with browser.new_context(viewport={'width':1440,'height':900},reduced_motion='no-preference') as ctx:
+            page=ctx.new_page();page.goto(BASE+'/')
+            page.wait_for_function("Number(document.querySelector('.galaxy').dataset.frame)>4")
+            page.locator('.galaxy-motion').click()
+            assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
+            before=page.locator('.galaxy').get_attribute('data-frame');page.wait_for_timeout(250)
+            assert page.locator('.galaxy').get_attribute('data-frame')==before
+            page.locator('.galaxy-motion').click()
+            page.wait_for_function("before=>Number(document.querySelector('.galaxy').dataset.frame)>Number(before)",arg=before)
+            page.locator('.planet-security').click()
+            assert page.url.endswith('/expertise/#security')
 print('PASS: desktop and mobile, theme persistence, filter positive/negative, project navigation, no-JS content')
