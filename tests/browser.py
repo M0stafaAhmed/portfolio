@@ -1,3 +1,5 @@
+from pathlib import Path
+Path('portfolio-screens').mkdir(exist_ok=True)
 from playwright.sync_api import sync_playwright
 BASE='http://127.0.0.1:8767'
 with sync_playwright() as p:
@@ -10,12 +12,17 @@ with sync_playwright() as p:
                 page.goto(BASE+'/')
                 assert page.locator('h1').is_visible()
                 assert page.locator('.galaxy-core').is_visible()
+                assert page.locator('.mission-panel').is_visible()
+                assert page.locator('.featured-card').count()==4
+                assert page.locator('[data-satellite]').count()==2
+                page.screenshot(path=f'portfolio-screens/{viewport["width"]}-initial.png',full_page=True)
                 assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
                 assert page.locator('.galaxy-motion').is_hidden()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('.theme').click()
                 state=page.evaluate('document.documentElement.dataset.theme')
-                page.get_by_role('link',name='Explore my work →').click()
+                page.screenshot(path=f'portfolio-screens/{viewport["width"]}-switched.png',full_page=True)
+                page.get_by_role('link',name='Explore my work',exact=True).click()
                 assert page.url.endswith('/projects/')
                 assert page.evaluate('document.documentElement.dataset.theme')==state
                 page.get_by_role('button',name='AI / ML',exact=True).click()
@@ -37,6 +44,8 @@ with sync_playwright() as p:
             page=ctx.new_page();page.goto(BASE+'/')
             page.wait_for_function("Number(document.querySelector('.galaxy').dataset.frame)>4")
             start=page.locator('.planet-security').get_attribute('style')
+            sat=page.locator('[data-satellite="0"]').get_attribute('transform')
+            page.wait_for_function("sat=>document.querySelector('[data-satellite=\"0\"]').getAttribute('transform')!==sat",arg=sat)
             page.wait_for_function("start=>document.querySelector('.planet-security').getAttribute('style')!==start",arg=start)
             page.locator('.galaxy-motion').click()
             assert page.locator('.galaxy').get_attribute('data-motion')=='paused'

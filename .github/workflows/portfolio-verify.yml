@@ -42,4 +42,5 @@ jobs:
           path: |
             baseline.json
             candidate.json
+            portfolio-screens/
           if-no-files-found: warn
