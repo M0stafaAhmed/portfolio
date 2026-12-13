@@ -10,3 +10,15 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 @media(max-width:900px){.intro{max-width:none}.mission-panel{position:relative;top:auto;right:auto;margin:12px 25px 0;width:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:7px 10px}.mission-panel b{border:0;padding:0}.mission-panel p{margin:0;font-size:9px}.stage{height:400px}.brand small{display:none}.node-name{font-size:15px}.node-meta{font-size:8px}.featured-card{padding:15px}}
 @media(max-width:620px){header{padding:12px 17px;min-height:0;gap:12px}.brand{font-size:23px}.brand:before{width:48px;height:23px}nav{gap:15px;font-size:13px}main{width:calc(100% - 8px)}.intro{padding:20px 14px 4px}h1{font-size:clamp(1.7rem,7vw,2.2rem)}.eyebrow{font-size:9px;letter-spacing:1px;gap:6px}.eyebrow:after{display:none}.lead{font-size:14px}.actions{margin-top:12px;gap:8px}.actions a{font-size:12px;padding:8px 10px;min-height:36px}.actions svg{width:16px;height:16px}.mission-panel{margin:12px 14px 0;gap:7px;font-size:8px}.mission-panel b{font-size:9px}.mission-panel p{font-size:8px}.stage{height:clamp(265px,78vw,365px)}.map-label{font-size:8px;letter-spacing:1px;top:8px}.core-name{font-size:24px}.node,.node[data-side=left],.node.security:not([data-side]){flex-direction:column;transform:translate(-50%,-13px);gap:4px}.node-icon{width:26px;height:26px;border-width:1px}.node-icon svg{width:15px;height:15px}.node-name,.node[data-side=left] .node-name{font-size:11px;padding:4px 6px;border-radius:4px}.node-meta,.hud{display:none}.selected{padding:13px 10px}.featured-grid{gap:8px;margin-top:10px}.featured-card{padding:12px 8px;gap:8px;min-height:76px;border-radius:8px}.card-icon{width:28px;border-radius:6px}.card-copy strong{font-size:13px}.card-copy small{font-size:10px}.card-arrow{top:4px;right:6px;font-size:12px}footer{padding:12px;font-size:10px;gap:10px}footer span{margin:0}}
 @media(max-width:350px){.featured-grid{grid-template-columns:1fr}}
+
+/* Screenshot-calibrated composition. Geometry scales uniformly through the camera. */
+@media(min-width:901px){
+ .intro{padding-top:clamp(20px,1.8vw,29px);padding-bottom:0}
+ .intro h1{font-size:clamp(1.9rem,2.65vw,3rem)}
+ .intro .lead{font-size:clamp(14px,1.19vw,17px)}
+ .actions{margin-top:12px}.actions a{min-height:42px}
+ .stage{height:clamp(360px,30.7vw,530px);margin-top:-19px}
+ .featured-card{min-height:clamp(88px,8.4vw,120px)}
+}
+.nebula.left{left:-12%;top:17%;width:55%;height:83%;opacity:.76;mask-image:radial-gradient(ellipse at 16% 47%,#000 0%,#000 16%,#0008 34%,transparent 64%)}
+.nebula.right{right:-10%;top:-15%;width:58%;height:95%;opacity:.66;mask-image:radial-gradient(ellipse at 70% 28%,#000 0%,#000 15%,#0008 34%,transparent 64%)}

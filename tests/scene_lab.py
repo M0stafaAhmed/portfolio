@@ -17,6 +17,11 @@ with sync_playwright() as p:
                 assert page.locator('.stage').get_attribute('data-motion')=='running'
                 assert page.locator('.stage').get_attribute('data-spacecraft')=='gltf'
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                projection=json.loads(page.locator('.stage').get_attribute('data-projection'))
+                assert 2.2<=projection['ratio']<=2.8,projection
+                assert projection['minY']>=0 and projection['maxY']<=page.locator('.stage').bounding_box()['height'],projection
+                if width>=1000: assert projection['coreDiameter']>=125,projection
+                print('PROJECTION '+json.dumps(projection),flush=True)
                 initial=page.locator('[data-node="security"]').get_attribute('style')
                 page.wait_for_function("initial=>document.querySelector('[data-node=security]').getAttribute('style')!==initial",arg=initial)
                 page.locator('.motion').click()
