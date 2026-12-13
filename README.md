@@ -29,3 +29,7 @@ Proprietary; all rights reserved. See LICENSE for terms and third-party boundari
 ## Phase 1 cinematic asset foundation
 
 `site/space/manifest.json` pins the imported Earth texture, NASA TDRS GLB and Three.js r180 modules by exact source Git blob SHA. `site/space-assets.mjs` checks hashes and copies only reviewed assets. The optional image acquisition workflow validates bounded public source downloads, converts them to WebP, records hashes and commits only the approved asset outputs to the unchanged development branch. The regular build never downloads remote assets. All images are locally hosted; visible credits accompany the hero. The optional WebGL globe renders a static texture prototype; CSS fallback remains available. The TDRS asset and GLTFLoader are staged for Phase 2/3, with a browser parse contract. Orbital motion is enabled by default even under system reduced motion; a persistent site pause control is available, while ordinary UI reduced-motion preferences are retained. See `docs/phase1-rendering.md` for gates and limitations.
+
+## Phase 2 cinematic composition
+
+`site/cinematic.css` implements the full-viewport visual composition. `site/globe.js` uses one optional WebGL2 context to create a textured central globe, a curved day/night-map Earth horizon with atmospheric shader, and two satellite sprites rendered from the pinned NASA GLB. The static photo, CSS globe and vector satellites remain functional fallbacks. Rendering is one-time per page, not the Phase 3 motion engine. See `docs/phase2-cinematic.md` for acceptance and limitations.

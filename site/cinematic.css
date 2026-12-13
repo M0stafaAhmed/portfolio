@@ -1,0 +1,123 @@
+/* Phase 2 — continuous full-viewport aerospace composition.
+   Geometry is independent of the decorative imagery. No remote resources. */
+.home-page{--space:#050714;--mission-text:#f6f4ff;--mission-muted:#d0d2e2;--mission-line:#4b5478}
+.home-page .wrap{width:100%;max-width:none}
+.home-page .site-header{background:linear-gradient(100deg,#0a0d1e,#071020 58%,#0b0d1c);border-bottom:1px solid #6978ae;box-shadow:0 2px 13px #4b73c73c;color:#f4f2ff}
+.home-page .site-header .nav-wrap{min-height:58px;padding-inline:clamp(18px,5vw,78px);gap:24px}
+.home-page .site-header .brand{color:#fff;font-size:28px}
+.home-page .site-header .brand small{color:#d6d8ed;font-size:10px;letter-spacing:2.5px}
+.home-page .site-header nav a{color:#d8dbe9;font-size:15px}
+.home-page .site-header nav a[aria-current]{color:#fff;border-color:#b998ff;text-shadow:0 0 9px #a88cff}
+.home-page .theme{color:#e8e5ff;background:#0d152a;border-color:#53638b}
+.home-page .site-header .nav-wrap:after{width:100%;left:0;background:linear-gradient(90deg,transparent 4%,#8bcaff 13%,transparent 25%,transparent 72%,#7badff 85%,transparent 96%);opacity:.9}
+.home-page main{padding:0 clamp(8px,1.05vw,18px)}
+.home-page .atlas-home{margin:0;padding:clamp(18px,2.1vw,32px) clamp(18px,3.3vw,52px) 0;border:1px solid #555a88;border-top:0;border-radius:0;overflow:hidden;background:#050714;isolation:isolate}
+.home-page .atlas-home:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.84;background:var(--asset-nebula,none) center 49%/cover no-repeat;filter:hue-rotate(205deg) saturate(1.55) brightness(.73);mask-image:radial-gradient(ellipse at 2% 33%,#000 0%,#0009 22%,transparent 55%),radial-gradient(ellipse at 82% 10%,#000 0%,#0009 28%,transparent 65%);mask-composite:add}
+.home-page .atlas-home:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#03061180,transparent 34%,#04091640 72%,#04081580),radial-gradient(ellipse at 47% 48%,#040716cc,transparent 68%);box-shadow:inset 0 0 50px #03051260}
+.home-page .hero-copy{max-width:calc(100% - 250px);position:relative;z-index:6}
+.home-page .atlas-home h1{font-size:clamp(1.9rem,3.15vw,3.2rem);letter-spacing:-.037em;line-height:1.09;margin:8px 0 5px;font-weight:760;text-shadow:0 1px 18px #8d7ee237}
+.home-page .atlas-home .lead{font-size:clamp(.95rem,1.25vw,1.12rem);line-height:1.55;max-width:95ch}
+.home-page .atlas-home .actions{margin-top:12px;gap:14px}
+.home-page .atlas-home .button{min-height:38px;padding:8px 18px;border-radius:9px;font-size:clamp(13px,1.3vw,16px)}
+.home-page .launch-button{background:linear-gradient(110deg,#8e36e0 0%,#a255ef 42%,#5043ce 100%);border-color:#ead0ff;box-shadow:0 0 10px #ae55ffb0,0 0 22px #8543dc66,inset 0 0 8px #f2bfff55}
+.home-page .experience-button{background:#080d1a99;border:1px solid #9b9ab7}
+.home-page .mission-panel{top:clamp(16px,2vw,30px);right:clamp(18px,3.3vw,52px);width:216px;z-index:5;border-color:#7395c6;background:linear-gradient(115deg,#0b1728ee,#060d1ae8);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);box-shadow:inset 0 0 20px #164b8d33}
+.home-page .mission-panel strong{font-size:10px}
+.home-page .mission-panel p{font-size:10px}
+.home-page .mission-eyebrow{font-size:clamp(10px,1.05vw,13px);letter-spacing:2.4px}
+.home-page .atlas.galaxy{width:calc(100% + clamp(36px,6.6vw,104px));margin:0 calc(-1 * clamp(18px,3.3vw,52px));max-width:none;overflow:hidden}
+.home-page .galaxy-scene{height:clamp(310px,42vh,520px);min-height:0;max-height:none;aspect-ratio:auto;width:100%;isolation:isolate;overflow:hidden}
+.home-page .galaxy-scene:before{content:"";position:absolute;inset:0;z-index:0;background:var(--asset-stars,none) center 42%/cover no-repeat;opacity:.46;mask-image:linear-gradient(transparent,#000 15%,#000 76%,transparent);pointer-events:none;mix-blend-mode:screen}
+.home-page .horizon-layer{position:absolute;inset:auto 0 0;height:27%;z-index:1;pointer-events:none;overflow:hidden;background:var(--asset-horizon,none) center 55%/cover no-repeat;mask-image:radial-gradient(ellipse 90% 115% at 50% 120%,#000 0%,#000 90%,transparent 100%);opacity:.72}
+.home-page .horizon-layer:after{content:"";position:absolute;inset:4% -8% -95%;border-radius:50%;border-top:2px solid #8addff;box-shadow:0 -3px 18px #2c7de3,inset 0 2px 15px #2372c855;pointer-events:none}
+.home-page .galaxy-scene[data-horizon-renderer=webgl] .horizon-layer{background:none;mask-image:none;opacity:1;height:30%}
+.home-page .galaxy-scene[data-horizon-renderer=webgl] .horizon-layer:after{display:none}
+.horizon-render{display:block;width:100%;height:100%}
+.home-page .atlas .orbit-art{z-index:2;height:100%;width:100%;max-height:none}
+.home-page .earth-art{opacity:.35}
+.home-page [data-horizon-renderer=webgl] .earth-art{display:none}
+.home-page .orbit-tracks{filter:drop-shadow(0 0 3px #6577ee70)}
+.home-page .orbit-connections{opacity:.95;stroke-width:1.75}
+.home-page .orbit-trails{filter:drop-shadow(0 0 4px #c3eaff) drop-shadow(0 0 8px #9b8af0)}
+.home-page .mission-map-label{top:2px;z-index:5;font-size:11px;letter-spacing:2px;background:#0b1529c9;border-color:#526c9d;padding:4px 13px}
+.home-page .galaxy-core{z-index:3;width:clamp(78px,calc(42vh * .30),154px);aspect-ratio:1;isolation:isolate;border:1.5px solid #f5d9ff;border-radius:50%;box-shadow:0 0 6px 2px #f1b4ff,0 0 19px 6px #a85cff99,0 0 42px 13px #7a39ec45,inset 0 0 14px #bc81ff;overflow:visible}
+.home-page .galaxy-core:before{content:"";position:absolute;inset:-15%;border-radius:50%;border:1px solid #8a71d580;pointer-events:none}
+.home-page .galaxy-core:after{content:"";position:absolute;inset:-28%;border-radius:50%;border:1px dashed #7a68c04c;pointer-events:none}
+.home-page .core-texture{background:radial-gradient(circle at 42% 31%,#b396ff30,transparent 55%),linear-gradient(145deg,#6e35b44d,#070a2fe0 85%),url("/assets/space/earth-day.jpg") 52% 47%/205% 103%}
+.home-page .core-render{box-shadow:inset 0 0 8px #a477ff}
+.home-page .core-mark{font-size:clamp(27px,calc(42vh * .11),54px);text-shadow:0 0 9px #f4d8ff,0 0 20px #a177ff,0 2px 4px #05051b}
+.home-page .galaxy-planet{z-index:4;font-size:clamp(15px,1.65vw,23px);min-height:44px;transform:translate(-22px,-22px)}
+.home-page .galaxy-planet[data-side=left]{transform:translate(calc(-100% + 22px),-22px)}
+.home-page .planet-sphere{width:44px;height:44px;border:1.6px solid var(--planet);box-shadow:0 0 7px 2px var(--planet),0 0 23px color-mix(in srgb,var(--planet) 65%,transparent),inset 0 0 15px color-mix(in srgb,var(--planet) 35%,transparent)}
+.home-page .planet-label{padding:8px 20px 8px 15px;border-color:var(--planet);background:linear-gradient(90deg,color-mix(in srgb,var(--planet-deep) 45%,#080a1a),#081023e6);box-shadow:0 0 10px color-mix(in srgb,var(--planet) 45%,transparent);font-style:italic;letter-spacing:.15px}
+.home-page .planet-readout{display:grid;gap:2px;top:-30px;left:0;font-size:9px;color:#d3dced;text-shadow:0 1px 4px #000;white-space:nowrap}
+.home-page .galaxy-planet[data-side=left] .planet-readout{left:auto;right:4px}
+.home-page .scene-hud{z-index:5;bottom:20%;font-size:10px;letter-spacing:1.05px}
+.home-page .scene-hud b{font-size:11px}
+.home-page .hud-left{left:clamp(20px,4vw,55px)}.home-page .hud-right{right:clamp(20px,4vw,55px)}
+.hud-bars{display:block;height:20px;margin-top:2px;opacity:.75;background:repeating-linear-gradient(90deg,transparent 0 4px,#77c9ee 4px 6px,transparent 6px 10px);clip-path:polygon(0 90%,10% 70%,20% 85%,30% 40%,40% 70%,50% 28%,60% 60%,70% 15%,80% 40%,90% 0,100% 20%,100% 100%,0 100%)}
+.home-page .galaxy-motion{bottom:7px;right:12px;z-index:6;background:#071123b8}
+.home-page .featured-work{padding:clamp(14px,1.4vw,22px) clamp(18px,3vw,46px) 15px;background:linear-gradient(180deg,#050814,#080a18);border:1px solid #555a88;border-top:1px solid #334467;border-radius:0 0 8px 8px;color:#fff}
+.home-page .featured-work>.eyebrow{font-size:clamp(11px,1.2vw,15px);letter-spacing:3px}
+.home-page .featured-grid{gap:clamp(9px,1.1vw,16px);margin:12px 0 14px}
+.home-page .featured-card{min-height:clamp(82px,10.2vh,120px);padding:clamp(12px,1.45vw,23px) clamp(15px,2.5vw,35px);gap:clamp(12px,2vw,28px);border-radius:12px;background:radial-gradient(ellipse at 76% 105%,color-mix(in srgb,var(--card-shade) 82%,transparent),transparent 58%),linear-gradient(122deg,#17233e,#0c1428 48%,#081021);border:1px solid color-mix(in srgb,var(--card-color) 63%,#2a3453);box-shadow:inset 0 0 18px color-mix(in srgb,var(--card-color) 12%,transparent)}
+.home-page .featured-card:after{height:2px;left:10%;width:65%;background:linear-gradient(90deg,transparent 0%,var(--card-color) 32%,#fff 40%,var(--card-color) 47%,transparent 85%);box-shadow:0 0 8px 1px color-mix(in srgb,var(--card-color) 45%,transparent)}
+.home-page .featured-card:before{content:"";position:absolute;top:0;right:12%;width:48%;height:1px;background:linear-gradient(90deg,transparent,var(--card-color),transparent);box-shadow:0 0 5px var(--card-color);pointer-events:none}
+.home-page .featured-card .card-icon{width:clamp(44px,5.2vw,68px);height:clamp(44px,5.2vw,68px);border-radius:14px;box-shadow:0 0 12px color-mix(in srgb,var(--card-color) 15%,transparent),inset 0 0 12px #a2b2f322}
+.home-page .card-icon svg{width:53%;height:53%}
+.home-page .featured-card strong{font-size:clamp(17px,2vw,27px)}
+.home-page .featured-card small{font-size:clamp(12px,1.3vw,16px)}
+.home-page .featured-card .card-art{width:62%;height:100%;opacity:.88;filter:drop-shadow(0 0 2px var(--card-color));mask-image:linear-gradient(90deg,transparent 0%,#000 35%);pointer-events:none}
+.home-page .featured-card .card-arrow{font-size:20px;right:18px;top:9px}
+.home-page .featured-card:hover{box-shadow:0 0 18px color-mix(in srgb,var(--card-color) 40%,transparent)}
+.home-page .asset-credit{margin-top:12px;padding:9px 0 0;border-top:1px solid #303957;background:none;font-size:10px;color:#aebbd2}
+.home-page .asset-credit a{color:#c7d8f7}
+.home-page .footer-inner,.home-page .legal{padding-inline:clamp(18px,3vw,50px)}
+/* Explicit site motion preference overrides only the scene, not general UI motion. */
+@media(prefers-reduced-motion:reduce){.home-page .galaxy[data-motion=running] .core-reticle{animation:reticle-spin 65s linear infinite!important}.home-page .galaxy[data-motion=running] .hud-star{animation:star-twinkle 4.2s ease-in-out infinite alternate!important}}
+@media(max-width:900px){
+ .home-page .site-header .nav-wrap{padding-inline:20px;gap:15px}
+ .home-page .hero-copy{max-width:none}
+ .home-page .mission-panel{position:relative;top:auto;right:auto;width:auto;margin:12px 0 5px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 10px;clip-path:none}
+ .home-page .mission-panel strong{border:0;margin:0;padding:0}
+ .home-page .galaxy-scene{height:clamp(280px,43vh,390px)}
+ .home-page .galaxy-core{width:clamp(72px,12vw,112px)}
+ .home-page .core-mark{font-size:clamp(26px,4vw,38px)}
+ .home-page .scene-hud{font-size:8px;bottom:15%}
+ .home-page .planet-sphere{width:34px;height:34px}
+ .home-page .galaxy-planet{min-height:34px;transform:translate(-17px,-17px)}
+ .home-page .galaxy-planet[data-side=left]{transform:translate(calc(-100% + 17px),-17px)}
+ .home-page .planet-label{padding:6px 10px}
+}
+@media(max-width:620px){
+ .home-page main{padding:0 5px}
+ .home-page .site-header .nav-wrap{padding:9px 14px;gap:7px;min-height:0}
+ .home-page .site-header nav a{font-size:12px}
+ .home-page .atlas-home{padding:18px 12px 0}
+ .home-page .atlas.galaxy{width:calc(100% + 24px);margin:0 -12px}
+ .home-page .atlas-home h1{font-size:clamp(1.78rem,7vw,2.45rem)}
+ .home-page .atlas-home .lead{font-size:.95rem}
+ .home-page .atlas-home .button{padding:8px 12px;font-size:13px}
+ .home-page .mission-panel{gap:7px;margin:12px 0 3px;font-size:8px}
+ .home-page .mission-panel strong,.home-page .mission-panel p{font-size:8px}
+ .home-page .mission-eyebrow{font-size:9px;letter-spacing:1.3px}
+ .home-page .galaxy-scene{height:clamp(230px,34vh,295px);min-height:0}
+ .home-page .galaxy-core{width:52px;min-width:0}
+ .home-page .core-mark{font-size:23px}
+ .home-page .galaxy-planet,.home-page .galaxy-planet[data-side=left]{min-height:24px;gap:3px;flex-direction:column;transform:translate(-50%,-12px);font-size:10px}
+ .home-page .planet-sphere{width:24px;height:24px;box-shadow:0 0 6px var(--planet),0 0 14px color-mix(in srgb,var(--planet) 60%,transparent)}
+ .home-page .planet-label,.home-page .galaxy-planet[data-side=left] .planet-label{padding:3px 5px;margin:0;border-radius:4px}
+ .home-page .planet-readout{display:none}
+ .home-page .mission-map-label{font-size:8px;letter-spacing:1px}
+ .home-page .scene-hud{display:none}
+ .home-page .featured-work{padding:14px 10px 15px}
+ .home-page .featured-work>.eyebrow{font-size:10px;letter-spacing:1.1px}
+ .home-page .featured-grid{gap:7px}
+ .home-page .featured-card{min-height:74px;padding:10px 7px;gap:8px;border-radius:8px}
+ .home-page .featured-card .card-icon{width:30px;height:30px;border-radius:7px}
+ .home-page .featured-card strong{font-size:14px}
+ .home-page .featured-card small{font-size:10px}
+ .home-page .featured-card .card-arrow{font-size:12px;right:6px;top:4px}
+ .home-page .asset-credit{font-size:10px}
+}
+@media(max-width:350px){.home-page .featured-grid{grid-template-columns:1fr}}

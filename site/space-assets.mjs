@@ -15,15 +15,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const link=(url,name)=>'<a href="'+esc(url)+'">'+esc(name)+'</a>';
 export function credits(){let lines=['Earth texture: '+link(manifest.pinned[0].source,'Solar System Scope / INOVE')+' ('+link(manifest.pinned[0].licenseUrl,'CC BY 4.0')+'); tinted for the conceptual globe.'];
 for(const a of selected.values()){lines.push(esc(a.id)+': '+link(a.source,a.credit)+' ('+link(a.licenseUrl,a.license)+'); '+esc(a.changes)+'.')}
+lines.push('Spacecraft model: '+link(manifest.pinned[1].source,'NASA 3D Resources — TDRS')+' ('+link(manifest.pinned[1].licenseUrl,'NASA media guidelines')+'); rendered as a sprite.');
 return '<div class="asset-credit" aria-label="Astronomical imagery credits">'+lines.join(' · ')+'<span>Independent portfolio; no agency endorsement.</span></div>'}
 export function config(){return {night:selected.has('night'),model:'/assets/space/tdrs.glb'}}
 export async function copySpaceAssets(){
  let files=[...manifest.pinned.map(x=>x.file),...Array.from(selected.values(),x=>x.file),'manifest.json'];if(existsSync(root+'/acquired.json'))files.push('acquired.json');
  for(const file of files){const p=join(dest,file);await mkdir(dirname(p),{recursive:true});await copyFile(join(root,file),p)}
- let css='';
- if(selected.has('nebula'))css+='.home-page .atlas-home{background-image:linear-gradient(180deg,rgba(6,9,24,.72),rgba(8,10,27,.58) 58%,rgba(5,9,22,.85)),url("/assets/space/nebula.webp");background-size:cover;background-position:center 46%}\n';
- if(selected.has('stars'))css+='.galaxy-scene:before{content:"";position:absolute;inset:0;background:url("/assets/space/milky-way.webp") center/cover;opacity:.38;pointer-events:none;z-index:-1}\n';
- if(selected.has('horizon'))css+='.galaxy-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:url("/assets/space/earth-horizon.webp") center 49%/cover;mask-image:linear-gradient(transparent,#000 32%);z-index:-1;pointer-events:none}.earth-art{opacity:.36}\n';
+ let css=':root{'+[...selected.values()].map(a=>'--asset-'+a.id+':url("/assets/space/'+a.file+'")').join(';')+'}\n';
  await writeFile('dist/assets/space-assets.css',css);
  console.log('SPACE_ASSETS '+JSON.stringify({pinned:manifest.pinned.length,acquired:[...selected.keys()]}));
 }
