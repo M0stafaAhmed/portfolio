@@ -71,5 +71,10 @@
       "height": 1866
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "id": "night-hd",
+      "error": "cannot identify image file <_io.BytesIO object at 0x7fcefd1e8b30>"
+    }
+  ]
 }
