@@ -37,6 +37,11 @@ with sync_playwright() as p:
                 final=page.locator('[data-node]').evaluate_all("(els)=>els.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})")
                 assert all(abs(a-b)<0.1 for x,y in zip(anchors,final) for a,b in zip(x,y)),(anchors,final)
                 assert page.locator('[data-node][data-side]').count()==0
+                if width>620:
+                    panel=page.locator('.hud.telemetry').bounding_box()
+                    ai=page.locator('[data-node="ai"]').bounding_box()
+                    assert ai['y']+ai['height']+6<=panel['y'],(ai,panel)
+
                 assert sky.evaluate("e=>getComputedStyle(e).animationPlayState")=='running'
                 assert page.locator('.sky-star').count()==64
                 assert all(x>=0 and y>=0 and x+w<=width+1 for x,y,w,h in anchors),anchors

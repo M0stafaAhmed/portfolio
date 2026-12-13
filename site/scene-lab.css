@@ -96,3 +96,6 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
  .orbit-marker{width:27px;height:27px}.orbit-marker .node-icon{width:25px;height:25px}.orbit-marker .node-icon svg{width:15px;height:15px}.marker-ring{inset:-3px}
  .connector path{stroke-opacity:.26}.connector .connector-signal{stroke-width:1.2;stroke-opacity:.68}
 }
+
+/* Keep the fixed AI callsign clear of the independent telemetry panel. */
+@media(min-width:621px){.scene-labels .node.ai{top:48%}.hud.telemetry{bottom:6%}}
