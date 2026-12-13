@@ -39,6 +39,36 @@
       "bytes": 32028,
       "width": 720,
       "height": 480
+    },
+    {
+      "id": "veil",
+      "file": "veil-filaments.webp",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic1520a.jpg",
+      "source_sha256": "11888a2c67b1beb771f0ef193708d7e42903599419eecbb86f628c55f1087e27",
+      "sha256": "993a0afeab2d1bd539a7e0a6249b98c738fe02cdf13e475000c53af640c224bd",
+      "bytes": 1048558,
+      "width": 2800,
+      "height": 1867
+    },
+    {
+      "id": "carina",
+      "file": "carina-wide.webp",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2205b.jpg",
+      "source_sha256": "771dcbc88f67eceacd561d0acf0ea6c68ed267bd0c1e04f80a86c439204645f7",
+      "sha256": "0b25e5bef510d3aacd4acd9b0116e5bdce0044ad15e2d56c0e571deaba081055",
+      "bytes": 450580,
+      "width": 2800,
+      "height": 970
+    },
+    {
+      "id": "nightphoto",
+      "file": "night-earth-photo.webp",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/92000/92912/iss057e035382_lrg.jpg?crop=faces%2Cfocalpoint&fit=clip&h=3712&w=5568",
+      "source_sha256": "9713df3222e4ce0102a816bef7101225fb3b90b7899fa397e27616cf350ce07b",
+      "sha256": "cc087ccb0148137fa1a8e6d051454e00a54b316272490de747eba4112bf8c9e9",
+      "bytes": 1334276,
+      "width": 2800,
+      "height": 1866
     }
   ],
   "errors": []
