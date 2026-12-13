@@ -15,7 +15,10 @@ with sync_playwright() as p:
                 page.wait_for_function("document.querySelector('.stage').dataset.sceneEngine==='webgl'",timeout=25000)
                 page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
                 assert page.locator('.stage').get_attribute('data-motion')=='running'
-                assert page.locator('.stage').get_attribute('data-spacecraft')=='gltf'
+                page.wait_for_function("document.querySelector('.stage').dataset.spacecraft==='gltf'",timeout=25000)
+                assert page.locator('.boot-indicator').is_hidden()
+                if json.loads(Path('site/space/acquired.json').read_text()).get('assets') and any(a['id']=='night-hd' for a in json.loads(Path('site/space/acquired.json').read_text())['assets']):
+                    page.wait_for_function("Number(document.querySelector('.stage').dataset.nightResolution.split('x')[0])>=8000",timeout=40000)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 projection=json.loads(page.locator('.stage').get_attribute('data-projection'))
                 assert 2.2<=projection['ratio']<=2.8,projection
@@ -42,6 +45,17 @@ with sync_playwright() as p:
                 page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
                 assert page.locator('.stage').get_attribute('data-motion')=='running'
                 print('SCENE_PROOF '+json.dumps({'viewport':[width,height],'pixel':pixel,'reduced_motion':'reduce','default_motion':'running','spacecraft':'gltf','errors':errors}),flush=True)
+        # Simulate a slow spacecraft fetch and verify first paint does not depend on it.
+        with browser.new_context(viewport={'width':1337,'height':654},reduced_motion='reduce') as ctx:
+            page=ctx.new_page()
+            page.route('**/tdrs.glb',lambda route: route.abort())
+            page.goto(BASE+'/scene-lab/')
+            page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
+            assert page.locator('.stage').get_attribute('data-spacecraft')=='placeholder'
+            assert page.locator('.stage').get_attribute('data-motion')=='running'
+            assert page.locator('.boot-indicator').is_hidden()
+            assert page.locator('.photo-horizon').is_hidden()
+            print('INDEPENDENT FIRST PAINT PASS',flush=True)
         with browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844}) as ctx:
             page=ctx.new_page();page.goto(BASE+'/scene-lab/')
             assert page.locator('.fallback-core').is_visible()

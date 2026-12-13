@@ -2,7 +2,7 @@
    No legacy ellipse coordinates or existing galaxy controller. Scene always starts animated;
    only a temporary local pause, no system or stored setting changes. */
 import * as T from 'three';
-import {GLTFLoader} from '/assets/space/vendor/loaders/GLTFLoader.js';
+
 const stage=document.querySelector('.stage'),status=document.querySelector('[data-scene-status]'),live=document.querySelector('[data-live]'),pause=stage.querySelector('.motion'),mark=stage.querySelector('.core-name');
 let renderer,frame=0,paused=false,last=0,elapsed=0,raf=0,visible=true;
 const TAU=Math.PI*2,scene=new T.Scene(),earthScene=new T.Scene(),flatCamera=new T.Camera(),camera=new T.PerspectiveCamera(29,1,.1,100);
@@ -18,10 +18,10 @@ function curveFor(n){return new class extends T.Curve{getPoint(t){return orbit(n
 const tubeVertex='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
 const tubeFragment='varying vec2 vUv;uniform vec3 tint;uniform float phase;uniform float alpha;void main(){float d=abs(fract(vUv.x-phase+.5)-.5);float pulse=exp(-d*37.0);float peak=exp(-d*160.0);vec3 c=tint*(1.3+3.4*pulse)+vec3(1.)*peak*2.0;gl_FragColor=vec4(c,alpha*(.75+.25*pulse));}';
 const coreVertex='varying vec2 vUv;varying vec3 vNormal;varying vec3 vView;void main(){vUv=uv;vec4 p=modelViewMatrix*vec4(position,1.0);vNormal=normalize(normalMatrix*normal);vView=normalize(-p.xyz);gl_Position=projectionMatrix*p;}';
-const coreFragment='varying vec2 vUv;varying vec3 vNormal;varying vec3 vView;uniform sampler2D dayMap;uniform sampler2D nightMap;uniform float clock;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec3 n=normalize(vNormal);float facing=max(dot(n,normalize(vView)),0.0);float rim=pow(1.0-facing,3.5);vec3 land=texture2D(dayMap,vUv).rgb;vec3 night=texture2D(nightMap,vUv).rgb;float light=max(night.r,max(night.g,night.b));vec2 cell=floor(vUv*vec2(520.,260.));vec2 f=fract(vUv*vec2(520.,260.))-.5;float dotp=(1.0-smoothstep(.065,.22,length(f)))*step(.75,hash(cell));float wave=.65+.35*sin(clock*.8+hash(cell)*6.283);vec3 c=vec3(.008,.003,.032)+land*vec3(.11,.035,.25);c+=vec3(.55,.19,1.0)*pow(light,.68)*.62;c+=vec3(.78,.49,1.)*dotp*wave*(.65+.55*land.g);c+=vec3(.48,.16,1.)*rim*1.35+vec3(.95,.73,1.)*pow(1.0-facing,14.0)*2.5;gl_FragColor=vec4(c,1.0);#include <colorspace_fragment>}';
+const coreFragment="varying vec2 vUv;varying vec3 vNormal;varying vec3 vView;uniform sampler2D dayMap;uniform sampler2D nightMap;uniform float clock;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){\n vec3 n=normalize(vNormal);float facing=max(dot(n,normalize(vView)),0.);\n vec3 land=texture2D(dayMap,vUv).rgb;vec3 night=texture2D(nightMap,vUv).rgb;\n float light=max(night.r,max(night.g,night.b));\n vec2 p=vUv*vec2(340.,170.);vec2 cell=floor(p);vec2 f=fract(p)-.5;\n float dotp=(1.-smoothstep(.06,.19,length(f)))*step(.86,hash(cell));\n float wave=.82+.18*sin(clock*.55+hash(cell)*6.283);\n float relief=dot(land,vec3(.24,.62,.14));\n vec3 c=vec3(.0014,.0011,.005)+land*vec3(.009,.005,.018);\n c+=vec3(.28,.12,.65)*pow(light,.92)*.18;\n c+=vec3(.38,.22,.72)*dotp*wave*(.22+.25*relief);\n float rim=pow(1.-facing,7.5);\n c+=vec3(.34,.08,.9)*rim*.85+vec3(.9,.65,1.)*pow(1.-facing,19.)*2.8;\n gl_FragColor=vec4(c,1.);\n #include <colorspace_fragment>\n}";
 const earthVertex='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const earthFragment='varying vec2 vUv;uniform sampler2D dayMap;uniform sampler2D nightMap;uniform float aspect;void main(){float X=(vUv.x-.5)*aspect;float R=7.4;float CY=-R+.245;vec2 p=vec2(X,vUv.y-CY);float d=length(p);float r=d-R;float rim=exp(-abs(r)*260.);float halo=exp(-abs(r)*65.);float sx=.47;float sy=CY+sqrt(R*R-sx*sx);float flare=length(vec2((X-sx)*1.8,(vUv.y-sy)*5.));float f=exp(-flare*28.);vec3 dawn=vec3(1.,.55,.24)*f*.9+vec3(1.,.92,.8)*exp(-flare*96.)*1.7;vec3 edge=vec3(.06,.32,1.)*rim+vec3(.018,.10,.37)*halo*.37;if(r>0.){gl_FragColor=vec4(edge+dawn,clamp(rim*.9+halo*.19+f,0.,1.));}else{float z=sqrt(max(0.,R*R-dot(p,p)));vec3 n=normalize(vec3(p,z));float a=-1.06;vec3 q=vec3(n.x,n.y*cos(a)-n.z*sin(a),n.y*sin(a)+n.z*cos(a));vec2 uv=vec2(fract(atan(q.z,q.x)/6.2831853+.81),asin(clamp(q.y,-1.,1.))/3.14159265+.5);vec3 land=texture2D(dayMap,uv).rgb;vec3 nm=texture2D(nightMap,uv).rgb;float lum=nm.r*.65+nm.g*.35;float city=pow(max(lum-.003,0.),.58);vec3 surface=vec3(.0004,.001,.004)+land*vec3(.009,.017,.039);vec3 c=surface+city*vec3(2.3,1.3,.54)+edge*.55+dawn;gl_FragColor=vec4(c,1.);}#include <colorspace_fragment>}';
-let globe,coreMat,earthMat,reticle,satellites=[],modelLoaded=false;
+const earthFragment='varying vec2 vUv;uniform sampler2D dayMap;uniform sampler2D nightMap;uniform float aspect;void main(){float X=(vUv.x-.5)*aspect;float R=7.4;float CY=-R+.245;vec2 p=vec2(X,vUv.y-CY);float d=length(p);float r=d-R;float rim=exp(-abs(r)*360.);float halo=exp(-abs(r)*105.);float sx=.47;float sy=CY+sqrt(R*R-sx*sx);float flare=length(vec2((X-sx)*1.8,(vUv.y-sy)*5.));float f=exp(-flare*28.);vec3 dawn=vec3(1.,.57,.29)*f*.48+vec3(1.,.92,.84)*exp(-flare*115.)*1.8;vec3 edge=vec3(.075,.33,1.)*rim*.85+vec3(.018,.10,.37)*halo*.18;if(r>0.){gl_FragColor=vec4(edge+dawn,clamp(rim*.9+halo*.19+f,0.,1.));}else{float z=sqrt(max(0.,R*R-dot(p,p)));vec3 n=normalize(vec3(p,z));float a=-1.06;vec3 q=vec3(n.x,n.y*cos(a)-n.z*sin(a),n.y*sin(a)+n.z*cos(a));float lon=atan(q.z,q.x)/6.2831853;float lat=asin(clamp(q.y,-1.,1.))/3.14159265;vec2 uv=vec2(fract(.56+(lon+.25)*1.65),clamp(.5+lat*1.12,.001,.999));vec3 land=texture2D(dayMap,uv).rgb;vec3 nm=texture2D(nightMap,uv).rgb;float lum=dot(nm,vec3(.72,.25,.03));float city=pow(max(lum-.006,0.),1.02);vec3 surface=vec3(.0006,.0015,.005)+land*vec3(.008,.017,.034);vec3 c=surface+city*vec3(1.45,1.04,.58)+edge*.40+dawn*.85;gl_FragColor=vec4(c,1.);}#include <colorspace_fragment>}';
+let globe,coreMat,earthMat,reticle,satellites=[],disposed=false;
 function makeReticle(){const group=new T.Group();for(let k=0;k<3;k++){let r=1.18+k*.115,pts=[];for(let i=0;i<=240;i++){let a=i/240*TAU;pts.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),.12))}const geom=new T.BufferGeometry().setFromPoints(pts),mat=new T.LineBasicMaterial({color:0xab87ff,transparent:true,opacity:.22+k*.045});group.add(new T.LineLoop(geom,mat))}const ticks=[];for(let i=0;i<120;i++){const a=i/120*TAU,r=i%10===0?1.30:1.38;ticks.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),.13),new T.Vector3(1.43*Math.cos(a),1.43*Math.sin(a),.13))}group.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ticks),new T.LineBasicMaterial({color:0xb29cff,transparent:true,opacity:.58})));return group}
 function makeStars(){let seed=9463;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);let p=[],sz=[];for(let i=0;i<2200;i++){p.push((rand()-.5)*65,(rand()-.5)*32,-8-rand()*17);sz.push(rand()>.98?2.8:rand()>.83?1.6:.75)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('size',new T.Float32BufferAttribute(sz,1));const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},resolution:{value:new T.Vector2(1,1)}},vertexShader:'attribute float size;varying float v;uniform float time;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);v=.4+.6*abs(sin(position.x*11.1+position.y*7.3+time*.5));gl_PointSize=size;gl_Position=projectionMatrix*p;}',fragmentShader:'varying float v;uniform vec2 resolution;void main(){float x=(gl_FragCoord.x/resolution.x-.5)*resolution.x/resolution.y;float horizon=-7.4+.245+sqrt(max(0.,7.4*7.4-x*x));if(gl_FragCoord.y/resolution.y<horizon)discard;float r=length(gl_PointCoord-.5);gl_FragColor=vec4(.77,.86,1.,(1.-smoothstep(.08,.5,r))*v);}' });scene.add(new T.Points(g,mat));return mat}
 let starMat;
@@ -46,16 +46,57 @@ function draw(){
 }
 function tick(t){raf=0;if(paused||document.hidden||!visible){last=0;return}if(last)elapsed+=Math.min(.08,(t-last)/1000);last=t;draw();raf=requestAnimationFrame(tick)}
 function sync(){const running=!paused&&!document.hidden&&visible;stage.dataset.motion=running?'running':'paused';live.textContent=running?'ANIMATION ACTIVE':'PAUSED';pause.hidden=false;pause.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume orbital animation':'Pause orbital animation');if(running&&!raf){last=0;raf=requestAnimationFrame(tick)}else if(!running&&raf){cancelAnimationFrame(raf);raf=0;last=0}}
+
+function textureQuality(tex){
+ tex.colorSpace=T.SRGBColorSpace;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;
+ tex.generateMipmaps=true;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;return tex
+}
+function addSatellites(){
+ for(let i=0;i<2;i++){
+  const body=new T.Group(),placeholder=new T.Group();
+  const metal=new T.MeshStandardMaterial({color:0xc7c9d6,metalness:.6,roughness:.35});
+  const panels=new T.MeshStandardMaterial({color:0x244f9d,metalness:.3,roughness:.5,emissive:0x101d38});
+  placeholder.add(new T.Mesh(new T.BoxGeometry(.12,.12,.22),metal));
+  for(const side of [-1,1]){
+   const wing=new T.Mesh(new T.BoxGeometry(.23,.025,.15),panels);wing.position.x=side*.18;placeholder.add(wing);
+  }
+  body.add(placeholder);scene.add(body);satellites.push(body)
+ }
+ stage.dataset.spacecraft='placeholder'
+}
+async function loadSatellites(){
+ try{
+  const {GLTFLoader}=await import('/assets/space/vendor/loaders/GLTFLoader.js');
+  const model=await new GLTFLoader().loadAsync('/assets/space/tdrs.glb');
+  if(disposed)return;
+  const bounds=new T.Box3().setFromObject(model.scene),size=bounds.getSize(new T.Vector3()),c=bounds.getCenter(new T.Vector3());
+  const extent=Math.max(size.x,size.y,size.z);if(!Number.isFinite(extent)||extent<=0)throw Error('Invalid satellite bounds');
+  const group=new T.Group();model.scene.position.sub(c);group.add(model.scene);group.scale.setScalar(.83/extent);
+  for(const body of satellites){body.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});body.clear();body.add(group.clone(true))}
+  stage.dataset.spacecraft='gltf';if(paused)draw()
+ }catch{stage.dataset.spacecraft='placeholder'}
+}
+async function enhanceEarth(){
+ const declared=getComputedStyle(document.documentElement).getPropertyValue('--asset-night-hd').trim();
+ if(!declared||renderer.capabilities.maxTextureSize<8192)return;
+ try{
+  const hd=textureQuality(await loader.loadAsync('/assets/space/earth-night-hd.webp'));
+  if(disposed){hd.dispose();return}
+  const old=earthMat.uniforms.nightMap.value;earthMat.uniforms.nightMap.value=hd;coreMat.uniforms.nightMap.value=hd;
+  stage.dataset.nightResolution=hd.image.width+'x'+hd.image.height;old.dispose();if(paused)draw()
+ }catch{stage.dataset.textureUpgrade='unavailable'}
+}
+
 async function init(){
  try{
  const canvas=document.createElement('canvas');canvas.className='space-canvas';canvas.setAttribute('aria-hidden','true');const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});if(!context)throw Error('WebGL2 unavailable');
  renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setClearColor(0,0);renderer.autoClear=false;renderer.outputColorSpace=T.SRGBColorSpace;stage.prepend(canvas);
- const [day,night]=await Promise.all([loader.loadAsync('/assets/space/earth-day.jpg'),loader.loadAsync('/assets/space/earth-night.webp')]);day.colorSpace=night.colorSpace=T.SRGBColorSpace;
- coreMat=new T.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},clock:{value:0}},vertexShader:coreVertex,fragmentShader:coreFragment.replace('#include','\n#include').replace('fragment>}','fragment>\n}')});globe=new T.Mesh(new T.SphereGeometry(.99,96,64),coreMat);scene.add(globe);const halo=glow(0x9e5aff,4.1);halo.position.z=-.6;scene.add(halo);reticle=makeReticle();scene.add(reticle);
+ const [day,night]=await Promise.all([loader.loadAsync('/assets/space/earth-day.jpg'),loader.loadAsync('/assets/space/earth-night.webp')]);textureQuality(day);textureQuality(night);stage.dataset.nightResolution=night.image.width+'x'+night.image.height;
+ coreMat=new T.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},clock:{value:0}},vertexShader:coreVertex,fragmentShader:coreFragment.replace('#include','\n#include').replace('fragment>}','fragment>\n}')});globe=new T.Mesh(new T.SphereGeometry(.99,96,64),coreMat);scene.add(globe);const halo=glow(0x8043ff,3.0);halo.material.opacity=.55;halo.position.z=-.6;scene.add(halo);reticle=makeReticle();scene.add(reticle);
  earthMat=new T.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},aspect:{value:1}},vertexShader:earthVertex,fragmentShader:earthFragment.replace('#include','\n#include').replace('fragment>}','fragment>\n}'),transparent:true,depthTest:false,depthWrite:false});const earth=new T.Mesh(new T.PlaneGeometry(2,2),earthMat);earth.frustumCulled=false;earthScene.add(earth);
  starMat=makeStars();addOrbits();scene.add(new T.HemisphereLight(0xe0ebff,0x45466a,2.3));const sun=new T.DirectionalLight(0xffe7c4,3.0);sun.position.set(-4,4,7);scene.add(sun);
- try{const model=await new GLTFLoader().loadAsync('/assets/space/tdrs.glb');const bounds=new T.Box3().setFromObject(model.scene),size=bounds.getSize(new T.Vector3()),c=bounds.getCenter(new T.Vector3());const group=new T.Group();model.scene.position.sub(c);group.add(model.scene);group.scale.setScalar(.83/Math.max(size.x,size.y,size.z));for(let i=0;i<2;i++){const body=group.clone(true);scene.add(body);satellites.push(body)}modelLoaded=true}catch{}
- stage.dataset.spacecraft=modelLoaded?'gltf':'unavailable';stage.dataset.sceneEngine='webgl';status.textContent='PERSPECTIVE / ACTIVE';resize();draw();new ResizeObserver(resize).observe(stage);pause.addEventListener('click',()=>{paused=!paused;sync()});document.addEventListener('visibilitychange',sync);if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.02}).observe(stage);sync();canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(raf)cancelAnimationFrame(raf);canvas.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';pause.hidden=true})
- }catch(e){if(raf)cancelAnimationFrame(raf);renderer?.domElement?.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';console.error('scene-lab:',e)}
+ addSatellites();
+ resize();draw();stage.dataset.sceneEngine='webgl';status.textContent='PERSPECTIVE / ACTIVE';new ResizeObserver(resize).observe(stage);pause.addEventListener('click',()=>{paused=!paused;sync()});document.addEventListener('visibilitychange',sync);if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.02}).observe(stage);sync();requestAnimationFrame(()=>{if(!disposed){loadSatellites();enhanceEarth()}});canvas.addEventListener('webglcontextlost',e=>{disposed=true;e.preventDefault();if(raf)cancelAnimationFrame(raf);canvas.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';pause.hidden=true})
+ }catch(e){disposed=true;if(raf)cancelAnimationFrame(raf);renderer?.domElement?.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';console.error('scene-lab:',e)}
 }
 init();

@@ -147,6 +147,19 @@
       "maxWidth": 2800,
       "maxBytes": 1800000,
       "changes": "Resize and WebP conversion; photographic comparison and fallback"
+    },
+    {
+      "id": "night-hd",
+      "file": "earth-night-hd.webp",
+      "url": "https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg",
+      "source": "https://www.solarsystemscope.com/textures/",
+      "credit": "Solar System Scope / INOVE",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "maxWidth": 8192,
+      "minWidth": 8000,
+      "maxBytes": 8000000,
+      "changes": "Full ultra-resolution night map, WebP conversion; artistic perspective projection"
     }
   ]
 }

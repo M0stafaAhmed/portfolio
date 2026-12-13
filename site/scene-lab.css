@@ -22,3 +22,14 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 }
 .nebula.left{left:-12%;top:17%;width:55%;height:83%;opacity:.76;mask-image:radial-gradient(ellipse at 16% 47%,#000 0%,#000 16%,#0008 34%,transparent 64%)}
 .nebula.right{right:-10%;top:-15%;width:58%;height:95%;opacity:.66;mask-image:radial-gradient(ellipse at 70% 28%,#000 0%,#000 15%,#0008 34%,transparent 64%)}
+
+/* Startup is a single coherent sky, never an unrelated photograph or bright placeholder globe. */
+.photo-horizon{background:radial-gradient(ellipse 87% 115% at 50% 120%,#040819 0%,#080f25 89%,#4085cc 91%,#94d4ff 92%,#15385e 93%,transparent 96%);mask-image:none;opacity:.9}
+.fallback-core{background:radial-gradient(circle at 48% 45%,#08091b 12%,#100a25 69%,#3d2267 88%,#e0bcff 99%);border:1px solid #e5baff;box-shadow:0 0 8px #c998ff,0 0 24px #6d36bc77}
+.stage[data-scene-engine=pending] .scene-labels,.stage[data-scene-engine=pending] .fallback-core,.stage[data-scene-engine=pending] .core-name,.stage[data-scene-engine=pending] .photo-horizon{visibility:hidden}
+.stage[data-scene-engine=pending] .space-canvas{visibility:hidden}
+.boot-indicator{display:none;position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);color:#a2b3d9;font:10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.3px;text-align:center;white-space:nowrap}
+.stage[data-scene-engine=pending] .boot-indicator{display:block}
+.boot-indicator span{display:block;width:92px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,#bc95ff,transparent);box-shadow:0 0 8px #b083ff;animation:boot-pulse 1.3s ease-in-out infinite alternate}
+@keyframes boot-pulse{from{opacity:.35;transform:scaleX(.5)}to{opacity:1;transform:scaleX(1)}}
+.core-name{color:#fff;text-shadow:0 0 4px #fff8,0 0 12px #ae79ff55,0 2px 4px #050612}
