@@ -59,7 +59,7 @@ jobs:
           node build.mjs
           node --test tests/site.test.mjs
           git add -- site/space/acquired.json
-          for f in nebula.webp earth-night.webp milky-way.webp earth-horizon.webp; do
+          for f in nebula.webp earth-night.webp milky-way.webp earth-horizon.webp veil-filaments.webp carina-wide.webp night-earth-photo.webp; do
             if test -f "site/space/$f"; then git add -- "site/space/$f"; fi
           done
       - name: Publish asset snapshot only to unchanged development head

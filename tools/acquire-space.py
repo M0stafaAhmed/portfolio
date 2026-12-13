@@ -13,13 +13,20 @@ def optimize(source, spec):
         if im.width*im.height>32_000_000 or min(im.size)<64: raise ValueError('unexpected image size')
         im.load(); im=im.convert('RGB')
         im.thumbnail((spec['maxWidth'],spec['maxWidth']),Image.Resampling.LANCZOS)
-        for q in (82,74,66,58,50):
+        for q in (94,90,86,82,74,66,58,50):
             dest=io.BytesIO(); im.save(dest,'WEBP',quality=q,method=5)
             if len(dest.getvalue())<=spec['maxBytes']: return dest.getvalue(),im.size
         raise ValueError('optimized image exceeds budget')
 assets=[];errors=[]
+previous=Path('site/space/acquired.json')
+prior={a['id']:a for a in json.loads(previous.read_text()).get('assets',[])} if previous.exists() else {}
 for spec in manifest['candidates']:
     try:
+        old=prior.get(spec['id'])
+        if old and old['url']==spec['url'] and old['file']==spec['file']:
+            data=(Path('site/space')/old['file']).read_bytes()
+            if sha(data)==old['sha256'] and len(data)==old['bytes']<=spec['maxBytes']:
+                (out/spec['file']).write_bytes(data); assets.append(old); print('REUSED '+json.dumps(old),flush=True); continue
         with tempfile.TemporaryDirectory() as temp:
             p=Path(temp)/'source.bin'
             subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--max-filesize','16000000','--connect-timeout','12','--max-time','90','--retry','1','--output',str(p),spec['url']],check=True)

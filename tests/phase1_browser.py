@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 BASE='http://127.0.0.1:8768'
 Path('portfolio-screens').mkdir(exist_ok=True)
 snapshot=json.loads(Path('dist/assets/space/acquired.json').read_text())
-assert {x['id'] for x in snapshot['assets']}=={'nebula','night','stars','horizon'}
+assert {x['id'] for x in snapshot['assets']}>={'nebula','night','stars','horizon'}
 with sync_playwright() as p:
     with p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as browser:
         with browser.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce') as ctx:

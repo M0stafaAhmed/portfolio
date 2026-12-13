@@ -111,6 +111,42 @@
       "maxWidth": 1600,
       "maxBytes": 220000,
       "changes": "Cropped source rendition, WebP conversion; conceptual horizon compositing"
+    },
+    {
+      "id": "veil",
+      "file": "veil-filaments.webp",
+      "url": "https://cdn.esahubble.org/archives/images/publicationjpg/heic1520a.jpg",
+      "source": "https://esahubble.org/images/heic1520a/",
+      "credit": "NASA, ESA, Hubble Heritage Team",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://esahubble.org/copyright/",
+      "maxWidth": 2800,
+      "maxBytes": 1400000,
+      "changes": "Resize and WebP conversion; violet color treatment and localized composite"
+    },
+    {
+      "id": "carina",
+      "file": "carina-wide.webp",
+      "url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2205b.jpg",
+      "source": "https://esawebb.org/images/weic2205b/",
+      "credit": "NASA, ESA, CSA, and STScI",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://esawebb.org/copyright/",
+      "maxWidth": 2800,
+      "maxBytes": 1400000,
+      "changes": "Resize and WebP conversion; blue color treatment and localized composite"
+    },
+    {
+      "id": "nightphoto",
+      "file": "night-earth-photo.webp",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/92000/92912/iss057e035382_lrg.jpg?crop=faces%2Cfocalpoint&fit=clip&h=3712&w=5568",
+      "source": "https://science.nasa.gov/earth/earth-observatory/earth-awash-in-lights-of-the-night-92912/",
+      "credit": "NASA / ISS Crew Earth Observations Facility and Earth Science and Remote Sensing Unit, Johnson Space Center (ISS057-E-35382)",
+      "license": "NASA media usage guidelines",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "maxWidth": 2800,
+      "maxBytes": 1800000,
+      "changes": "Resize and WebP conversion; photographic comparison and fallback"
     }
   ]
 }
