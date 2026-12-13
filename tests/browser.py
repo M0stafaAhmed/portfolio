@@ -23,7 +23,12 @@ with sync_playwright() as p:
                 page.reload()
                 assert page.locator('.galaxy').get_attribute('data-motion')=='paused'
                 assert page.evaluate("document.querySelector('main').getBoundingClientRect().width >= innerWidth - 25")
-                assert page.locator('.asset-credit').is_visible()
+                assert page.locator('.asset-credit').count()==0
+                assert page.locator('footer a[href="/credits/"]').count()==1
+                credits=ctx.new_page()
+                credits.goto(BASE+'/credits/')
+                assert credits.locator('.asset-credit').is_visible()
+                credits.close()
                 assert page.evaluate("async()=>{const {GLTFLoader}=await import('/assets/space/vendor/loaders/GLTFLoader.js');const model=await new GLTFLoader().loadAsync('/assets/space/tdrs.glb');return model.scene.children.length>0}")
                 assert page.locator('.galaxy-core').get_attribute('data-core-renderer') in ('texture-css','webgl')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

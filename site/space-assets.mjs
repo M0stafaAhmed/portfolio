@@ -16,7 +16,7 @@ const link=(url,name)=>'<a href="'+esc(url)+'">'+esc(name)+'</a>';
 export function credits(){let lines=['Earth texture: '+link(manifest.pinned[0].source,'Solar System Scope / INOVE')+' ('+link(manifest.pinned[0].licenseUrl,'CC BY 4.0')+'); tinted for the conceptual globe.'];
 for(const a of selected.values()){lines.push(esc(a.id)+': '+link(a.source,a.credit)+' ('+link(a.licenseUrl,a.license)+'); '+esc(a.changes)+'.')}
 lines.push('Spacecraft model: '+link(manifest.pinned[1].source,'NASA 3D Resources — TDRS')+' ('+link(manifest.pinned[1].licenseUrl,'NASA media guidelines')+'); rendered as a sprite.');
-return '<div class="asset-credit" aria-label="Astronomical imagery credits">'+lines.join(' · ')+'<span>Independent portfolio; no agency endorsement.</span></div>'}
+return '<div class="asset-credit" aria-label="Astronomical imagery credits">'+'<ul>'+lines.map(line=>'<li>'+line+'</li>').join('')+'</ul>'+'<span>Independent portfolio; no agency endorsement.</span></div>'}
 export function config(){return {night:selected.has('night'),model:'/assets/space/tdrs.glb'}}
 export async function copySpaceAssets(){
  let files=[...manifest.pinned.map(x=>x.file),...Array.from(selected.values(),x=>x.file),'manifest.json'];if(existsSync(root+'/acquired.json'))files.push('acquired.json');
