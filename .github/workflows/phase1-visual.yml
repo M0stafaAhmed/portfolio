@@ -1,0 +1,35 @@
+name: Phase 1 recovery visual evidence
+on:
+  push:
+    branches: ['development/portfolio-v2']
+    paths: ['site/scene-lab.*','tests/scene_lab.py','.github/workflows/phase1-visual.yml','site/space/acquired.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build reviewed snapshot
+        run: |
+          node build.mjs
+          node --test tests/site.test.mjs
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Render exact scene and capture evidence
+        run: |
+          python -m http.server 8770 --bind 127.0.0.1 --directory dist > /tmp/scene-lab.log 2>&1 &
+          for attempt in {1..10}; do curl --fail --silent http://127.0.0.1:8770/scene-lab/ >/dev/null && break; sleep 1; done
+          python tests/scene_lab.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: scene-visual-evidence
+          path: scene-evidence/
+          if-no-files-found: warn

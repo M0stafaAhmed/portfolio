@@ -1,0 +1,45 @@
+"""Visual evidence of the independent recovery scene, not acceptance of artistic quality."""
+import base64,json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+BASE='http://127.0.0.1:8770'
+out=Path('scene-evidence');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    with p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as browser:
+        for width,height in [(1448,1086),(1337,654),(390,844)]:
+            with browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=1) as ctx:
+                page=ctx.new_page();errors=[]
+                page.on('pageerror',lambda e: errors.append(str(e)))
+                page.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+                page.goto(BASE+'/scene-lab/')
+                page.wait_for_function("document.querySelector('.stage').dataset.sceneEngine==='webgl'",timeout=25000)
+                page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
+                assert page.locator('.stage').get_attribute('data-motion')=='running'
+                assert page.locator('.stage').get_attribute('data-spacecraft')=='gltf'
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                initial=page.locator('[data-node="security"]').get_attribute('style')
+                page.wait_for_function("initial=>document.querySelector('[data-node=security]').getAttribute('style')!==initial",arg=initial)
+                page.locator('.motion').click()
+                assert page.locator('.stage').get_attribute('data-motion')=='paused'
+                frame=page.locator('.stage').get_attribute('data-frame')
+                page.wait_for_timeout(200)
+                assert page.locator('.stage').get_attribute('data-frame')==frame
+                pixel=page.evaluate("""()=>{const c=document.querySelector('.space-canvas'),g=c.getContext('webgl2'),a=new Uint8Array(4);g.readPixels(Math.floor(c.width/2),Math.floor(c.height/2),1,1,g.RGBA,g.UNSIGNED_BYTE,a);return Array.from(a)}""")
+                assert pixel[3]>0 and max(pixel[:3])>0,pixel
+                assert not errors,errors
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=str(out/f'{width}x{height}.png'),full_page=True)
+                if width==1448:
+                    shot=page.screenshot(type='jpeg',quality=67,full_page=False,scale='css')
+                    data=base64.b64encode(shot).decode('ascii')
+                    for i in range(0,len(data),3000):print('VISUAL_JPEG '+data[i:i+3000],flush=True)
+                page.reload()
+                page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
+                assert page.locator('.stage').get_attribute('data-motion')=='running'
+                print('SCENE_PROOF '+json.dumps({'viewport':[width,height],'pixel':pixel,'reduced_motion':'reduce','default_motion':'running','spacecraft':'gltf','errors':errors}),flush=True)
+        with browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844}) as ctx:
+            page=ctx.new_page();page.goto(BASE+'/scene-lab/')
+            assert page.locator('.fallback-core').is_visible()
+            assert page.locator('[data-node]').count()==3
+            assert page.locator('.motion').is_hidden()
+            print('STATIC FALLBACK PASS',flush=True)
