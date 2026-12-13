@@ -33,7 +33,7 @@ with sync_playwright() as p:
                 page.wait_for_timeout(200)
                 assert page.locator('.stage').get_attribute('data-frame')==frame
                 pixel=page.evaluate("""()=>{const c=document.querySelector('.space-canvas'),g=c.getContext('webgl2'),a=new Uint8Array(4);g.readPixels(Math.floor(c.width/2),Math.floor(c.height/2),1,1,g.RGBA,g.UNSIGNED_BYTE,a);return Array.from(a)}""")
-                assert pixel[3]>0 and max(pixel[:3])>0,pixel
+                assert pixel[3]>0 and 0<max(pixel[:3])<70,pixel
                 assert not errors,errors
                 page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=str(out/f'{width}x{height}.png'),full_page=True)
@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 page.reload()
                 page.wait_for_function("Number(document.querySelector('.stage').dataset.frame)>5",timeout=25000)
                 assert page.locator('.stage').get_attribute('data-motion')=='running'
-                print('SCENE_PROOF '+json.dumps({'viewport':[width,height],'pixel':pixel,'reduced_motion':'reduce','default_motion':'running','spacecraft':'gltf','errors':errors}),flush=True)
+                print('SCENE_PROOF '+json.dumps({'viewport':[width,height],'pixel':pixel,'reduced_motion':'reduce','default_motion':'running','spacecraft':'gltf','night_resolution':page.locator('.stage').get_attribute('data-night-resolution'),'errors':errors}),flush=True)
         # Simulate a slow spacecraft fetch and verify first paint does not depend on it.
         with browser.new_context(viewport={'width':1337,'height':654},reduced_motion='reduce') as ctx:
             page=ctx.new_page()
