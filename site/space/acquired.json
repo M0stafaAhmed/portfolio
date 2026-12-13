@@ -69,12 +69,17 @@
       "bytes": 1334276,
       "width": 2800,
       "height": 1866
-    }
-  ],
-  "errors": [
+    },
     {
       "id": "night-hd",
-      "error": "cannot identify image file <_io.BytesIO object at 0x7fcefd1e8b30>"
+      "file": "earth-night-hd.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Solarsystemscope_texture_8k_earth_nightmap.jpg",
+      "source_sha256": "9894e83a585a22c1c425e7ca4f987a9ba625bf08ecee45d3c9dcacae3c2ad5f7",
+      "sha256": "76848b0161640048ce96fcda9d1f84c4f13c06c6ac832d49c7a870f70229fc9e",
+      "bytes": 1617198,
+      "width": 8192,
+      "height": 4096
     }
-  ]
+  ],
+  "errors": []
 }
