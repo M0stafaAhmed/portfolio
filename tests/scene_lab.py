@@ -25,13 +25,28 @@ with sync_playwright() as p:
                 assert projection['minY']>=0 and projection['maxY']<=page.locator('.stage').bounding_box()['height'],projection
                 if width>=1000: assert projection['coreDiameter']>=125,projection
                 print('PROJECTION '+json.dumps(projection),flush=True)
-                initial=page.locator('[data-node="security"]').get_attribute('style')
-                page.wait_for_function("initial=>document.querySelector('[data-node=security]').getAttribute('style')!==initial",arg=initial)
+                # Fixed labels must not move, even though the beacons and their links do.
+                anchors=page.locator('[data-node]').evaluate_all("(els)=>els.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})")
+                initial=page.locator('[data-marker="security"]').get_attribute('style')
+                connector=page.locator('[data-connector="security"]').get_attribute('d')
+                sky=page.locator('.nebula.left')
+                initial_sky=sky.evaluate("e=>getComputedStyle(e).transform")
+                page.wait_for_function("initial=>document.querySelector('[data-marker=security]').getAttribute('style')!==initial",arg=initial)
+                page.wait_for_function("initial=>document.querySelector('[data-connector=security]').getAttribute('d')!==initial",arg=connector)
+                page.wait_for_function("initial=>getComputedStyle(document.querySelector('.nebula.left')).transform!==initial",arg=initial_sky)
+                final=page.locator('[data-node]').evaluate_all("(els)=>els.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})")
+                assert all(abs(a-b)<0.1 for x,y in zip(anchors,final) for a,b in zip(x,y)),(anchors,final)
+                assert page.locator('[data-node][data-side]').count()==0
+                assert sky.evaluate("e=>getComputedStyle(e).animationPlayState")=='running'
+                assert page.locator('.sky-star').count()==64
+                assert all(x>=0 and y>=0 and x+w<=width+1 for x,y,w,h in anchors),anchors
+                print('FIXED_CALLSIGNS AND AMBIENT_MOTION PASS',flush=True)
                 page.locator('.motion').click()
                 assert page.locator('.stage').get_attribute('data-motion')=='paused'
                 frame=page.locator('.stage').get_attribute('data-frame')
                 page.wait_for_timeout(200)
                 assert page.locator('.stage').get_attribute('data-frame')==frame
+                assert sky.evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
                 pixel=page.evaluate("""()=>{const c=document.querySelector('.space-canvas'),g=c.getContext('webgl2'),a=new Uint8Array(4);g.readPixels(Math.floor(c.width/2),Math.floor(c.height/2),1,1,g.RGBA,g.UNSIGNED_BYTE,a);return Array.from(a)}""")
                 assert pixel[3]>0 and 0<max(pixel[:3])<70,pixel
                 assert not errors,errors

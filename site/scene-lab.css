@@ -33,3 +33,66 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 .boot-indicator span{display:block;width:92px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,#bc95ff,transparent);box-shadow:0 0 8px #b083ff;animation:boot-pulse 1.3s ease-in-out infinite alternate}
 @keyframes boot-pulse{from{opacity:.35;transform:scaleX(.5)}to{opacity:1;transform:scaleX(1)}}
 .core-name{color:#fff;text-shadow:0 0 4px #fff8,0 0 12px #ae79ff55,0 2px 4px #050612}
+
+/* Orbital telemetry: moving beacons, stationary clickable callsigns. */
+.node-connectors,.orbit-markers{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;visibility:hidden}
+.stage[data-scene-engine=webgl] .node-connectors,.stage[data-scene-engine=webgl] .orbit-markers{visibility:visible}
+.node-connectors{overflow:hidden;fill:none}
+.connector.security,.orbit-marker.security{--tone:var(--violet);--dark:#371b66}
+.connector.systems,.orbit-marker.systems{--tone:var(--blue);--dark:#0a426a}
+.connector.ai,.orbit-marker.ai{--tone:var(--mint);--dark:#0d594e}
+.connector path{stroke:var(--tone);stroke-width:1;stroke-opacity:.34;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.connector .connector-signal{stroke-width:1.65;stroke-opacity:.9;stroke-dasharray:3 30;filter:drop-shadow(0 0 3px var(--tone))}
+.orbit-marker{position:absolute;left:0;top:0;width:39px;height:39px;display:grid;place-items:center;will-change:transform}
+.orbit-marker .node-icon{width:36px;height:36px;border-width:1.4px;box-shadow:0 0 7px var(--tone),0 0 19px color-mix(in srgb,var(--tone) 55%,transparent);background:radial-gradient(circle at 35% 30%,var(--dark),#040817 75%)}
+.orbit-marker .node-icon svg{width:21px;height:21px}
+.marker-ring{position:absolute;inset:-5px;border-radius:50%;border:1px dashed var(--tone);opacity:.62;animation:beacon-spin 13s linear infinite;animation-play-state:paused}
+@keyframes beacon-spin{to{transform:rotate(360deg)}}
+.scene-labels .node{display:flex;flex-direction:row;align-items:center;gap:9px;transform:none;min-width:0;width:clamp(122px,12vw,168px);padding:8px 10px;border:1px solid color-mix(in srgb,var(--tone) 62%,#41516e);border-radius:6px;background:linear-gradient(112deg,color-mix(in srgb,var(--dark) 48%,#070c1e),#071021ed);box-shadow:0 0 12px color-mix(in srgb,var(--tone) 20%,transparent),inset 0 0 12px #8aaddb10;transition:box-shadow .2s,border-color .2s}
+.scene-labels .node.security{left:4%;right:auto;top:32%}
+.scene-labels .node.systems{left:auto;right:4%;top:27%}
+.scene-labels .node.ai{left:auto;right:4%;top:56%}
+.node-pin{display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid color-mix(in srgb,var(--tone) 65%,transparent);border-radius:50%;color:var(--tone);background:#071323;box-shadow:0 0 8px color-mix(in srgb,var(--tone) 30%,transparent)}
+.node-pin svg{width:17px;height:17px}
+.node-copy{min-width:0;display:grid;gap:4px}
+.scene-labels .node .node-name{display:block;font-size:clamp(14px,1.35vw,20px);font-style:normal;letter-spacing:.1px;font-weight:650;line-height:1.05;border:0;border-radius:0;padding:0;box-shadow:none;background:none}
+.scene-labels .node .node-meta{position:static;display:flex;flex-wrap:wrap;gap:2px 6px;font-size:8px;letter-spacing:.35px;line-height:1.25;color:#bac8df;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:none}
+.scene-labels .node [data-readout]{min-width:8ch}
+.scene-labels .node:hover,.scene-labels .node:focus-visible{border-color:var(--tone);box-shadow:0 0 17px color-mix(in srgb,var(--tone) 42%,transparent)}
+/* Ambient layers cover the full sky, independently from the orbital camera. */
+.sky{--parallax-x:0px;--parallax-y:0px}
+.sky .nebula,.sky-stars,.sky-dust,.sky-glow,.sky-star,.meteor,.marker-ring,.hud-bars{animation-play-state:paused!important}
+.mission[data-motion=running] :is(.nebula,.sky-stars,.sky-dust,.sky-glow,.sky-star,.meteor,.marker-ring,.hud-bars){animation-play-state:running!important}
+.sky .nebula{translate:var(--parallax-x) var(--parallax-y);transition:translate .9s ease-out;will-change:transform,opacity}
+.sky .nebula.left{animation:nebula-left-drift 46s ease-in-out infinite alternate}
+.sky .nebula.right{animation:nebula-right-drift 58s ease-in-out infinite alternate}
+@keyframes nebula-left-drift{0%{transform:translate(-1.5%,0) rotate(-19deg) scale(1);opacity:.68}55%{transform:translate(3%,2%) rotate(-15deg) scale(1.10);opacity:.84}100%{transform:translate(1%,-3%) rotate(-21deg) scale(1.05);opacity:.72}}
+@keyframes nebula-right-drift{0%{transform:translate(0,0) rotate(-21deg) scale(1);opacity:.60}55%{transform:translate(-4%,3%) rotate(-18deg) scale(1.11);opacity:.76}100%{transform:translate(-1%,-2%) rotate(-24deg) scale(1.06);opacity:.65}}
+.sky-stars{inset:-4%;translate:calc(var(--parallax-x)*.45) calc(var(--parallax-y)*.45);transition:translate 1.3s ease-out;animation:star-drift 72s ease-in-out infinite alternate}
+@keyframes star-drift{from{transform:translate(-1%,0) scale(1.02);opacity:.18}to{transform:translate(1.5%,-1.5%) scale(1.09);opacity:.31}}
+.sky-dust{position:absolute;inset:-12%;background-image:radial-gradient(circle,#b4c6f5 0 1px,transparent 1.8px),radial-gradient(circle,#ad8efb 0 .7px,transparent 1.5px),radial-gradient(circle,#72ccef 0 .6px,transparent 1.4px);background-size:137px 113px,89px 157px,191px 173px;background-position:13px 19px,57px 3px,81px 99px;opacity:.10;mask-image:radial-gradient(ellipse at 50% 38%,transparent 5%,#000 78%);animation:dust-drift 74s linear infinite alternate}
+@keyframes dust-drift{from{transform:translate(-2%,2%)}to{transform:translate(3%,-3%)}}
+.sky-glow{position:absolute;width:58%;height:72%;mix-blend-mode:screen;pointer-events:none;animation:cosmic-breath 17s ease-in-out infinite alternate}
+.sky-glow.violet{left:-18%;top:32%;background:radial-gradient(ellipse,#6d20c34d,transparent 66%)}.sky-glow.cyan{right:-19%;top:-17%;background:radial-gradient(ellipse,#105ba94a,transparent 65%);animation-delay:-8s}
+@keyframes cosmic-breath{from{opacity:.25;transform:scale(.88)}to{opacity:.86;transform:scale(1.14)}}
+.ambient-stars{position:absolute;inset:0;pointer-events:none}
+.sky-star{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#e5efff;box-shadow:0 0 4px #8cabff;animation:sky-twinkle var(--duration) ease-in-out var(--delay) infinite alternate}
+.sky-star.flare{box-shadow:0 0 7px 2px #90b4ff99,0 0 15px #aaa8ff77}
+.sky-star.flare:before,.sky-star.flare:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#e9f0ff,transparent);width:15px;height:1px}
+.sky-star.flare:after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes sky-twinkle{from{opacity:.19;transform:scale(.78)}to{opacity:.92;transform:scale(1.16)}}
+.meteor{position:absolute;width:108px;height:1px;background:linear-gradient(90deg,transparent,#8cbcffaa,#f1faff);box-shadow:0 0 5px #7aa7ff99;transform:rotate(28deg);opacity:0;pointer-events:none;animation:meteor-pass 29s linear infinite}
+.meteor-one{left:23%;top:14%;animation-delay:-7s}.meteor-two{left:64%;top:20%;animation-delay:-19s}
+@keyframes meteor-pass{0%,77%{opacity:0;transform:translate(-90px,-48px) rotate(28deg)}79%{opacity:.7}85%{opacity:.55}89%,100%{opacity:0;transform:translate(230px,122px) rotate(28deg)}}
+.hud-bars{animation:hud-breath 4.8s ease-in-out infinite alternate}
+@keyframes hud-breath{from{opacity:.56;transform:scaleY(.8);transform-origin:bottom}to{opacity:.95;transform:scaleY(1);transform-origin:bottom}}
+@media(max-width:900px){.scene-labels .node{width:125px;padding:6px 7px;gap:6px}.scene-labels .node .node-name{font-size:14px}.scene-labels .node .node-meta{font-size:7px}.node-pin{width:25px;height:25px}.node-pin svg{width:14px;height:14px}}
+@media(max-width:620px){
+ .scene-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:5px;padding:32px 7px 0}
+ .scene-labels .node.security,.scene-labels .node.systems,.scene-labels .node.ai{position:relative;left:auto;right:auto;top:auto;width:100%;min-height:32px;padding:5px;gap:5px;justify-content:center}
+ .scene-labels .node .node-name{font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
+ .scene-labels .node .node-meta{display:none}
+ .node-pin{width:18px;height:18px}.node-pin svg{width:12px;height:12px}
+ .orbit-marker{width:27px;height:27px}.orbit-marker .node-icon{width:25px;height:25px}.orbit-marker .node-icon svg{width:15px;height:15px}.marker-ring{inset:-3px}
+ .connector path{stroke-opacity:.26}.connector .connector-signal{stroke-width:1.2;stroke-opacity:.68}
+}

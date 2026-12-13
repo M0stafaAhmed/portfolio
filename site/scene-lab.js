@@ -4,12 +4,13 @@
 import * as T from 'three';
 
 const stage=document.querySelector('.stage'),status=document.querySelector('[data-scene-status]'),live=document.querySelector('[data-live]'),pause=stage.querySelector('.motion'),mark=stage.querySelector('.core-name');
+const mission=stage.closest('.mission'),sky=mission.querySelector('.sky'),connectorLayer=stage.querySelector('.node-connectors');
 let renderer,frame=0,paused=false,last=0,elapsed=0,raf=0,visible=true;
 const TAU=Math.PI*2,scene=new T.Scene(),earthScene=new T.Scene(),flatCamera=new T.Camera(),camera=new T.PerspectiveCamera(29,1,.1,100);
 const center=new T.Vector3(),loader=new T.TextureLoader(),colors=['#c084ff','#58cfff','#54f1c5'];
 const config=[{id:'security',r:4.38,tilt:73,roll:-7,phase:3.10,speed:.29},{id:'systems',r:4.66,tilt:76,roll:12,phase:6.00,speed:.24},{id:'ai',r:4.17,tilt:68,roll:-14,phase:5.80,speed:.34}];
 const toRad=x=>x*Math.PI/180;
-for(const n of config){n.rotation=new T.Euler(toRad(n.tilt),0,toRad(n.roll),'ZYX');n.label=stage.querySelector('[data-node="'+n.id+'"]');n.readout=stage.querySelector('[data-readout="'+n.id+'"]')}
+for(const n of config){n.rotation=new T.Euler(toRad(n.tilt),0,toRad(n.roll),'ZYX');n.label=stage.querySelector('[data-node="'+n.id+'"]');n.readout=stage.querySelector('[data-readout="'+n.id+'"]');n.marker=stage.querySelector('[data-marker="'+n.id+'"]');n.connector=stage.querySelector('[data-connector="'+n.id+'"]');n.signal=stage.querySelector('[data-signal="'+n.id+'"]')}
 const orbit=(n,a)=>new T.Vector3(n.r*Math.cos(a),n.r*Math.sin(a),0).applyEuler(n.rotation);
 function radialTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.13,'rgba(255,255,255,.55)');g.addColorStop(.34,'rgba(255,255,255,.18)');g.addColorStop(.67,'rgba(255,255,255,.035)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
 const glowTex=radialTexture();
@@ -35,17 +36,36 @@ function addOrbits(){
  });
 }
 function toScreen(v){const p=v.clone().project(camera);return {x:(p.x*.5+.5)*stage.clientWidth,y:(-.5*p.y+.5)*stage.clientHeight,z:p.z}}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(w<1||h<1)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);camera.aspect=w/h;const vertical=Math.max(5.5,11.5/camera.aspect);camera.fov=2*Math.atan(vertical/(2*18))*180/Math.PI;camera.position.set(0,0,18);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();earthMat.uniforms.aspect.value=w/h;starMat.uniforms.resolution.value.copy(renderer.getDrawingBufferSize(new T.Vector2()));const samples=config.flatMap(n=>Array.from({length:240},(_,i)=>toScreen(orbit(n,i/240*TAU))));const xs=samples.map(p=>p.x),ys=samples.map(p=>p.y),spanX=Math.max(...xs)-Math.min(...xs),spanY=Math.max(...ys)-Math.min(...ys);stage.dataset.projection=JSON.stringify({ratio:spanX/spanY,spanX,spanY,minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys),coreDiameter:1.98/vertical*h});const p=toScreen(center);mark.style.left=p.x+'px';mark.style.top=p.y+'px';if(paused)draw()}
+function layoutAnchors(){
+ const r=stage.getBoundingClientRect(),mobile=stage.clientWidth<=620;
+ connectorLayer.setAttribute('viewBox','0 0 '+stage.clientWidth+' '+stage.clientHeight);
+ for(const n of config){const b=n.label.getBoundingClientRect();
+  n.anchor={x:mobile?b.left-r.left+b.width/2:(n.id==='security'?b.right-r.left:b.left-r.left),y:mobile?b.bottom-r.top:b.top-r.top+b.height/2,mobile};
+ }
+}
+function trackNode(n,p,v){
+ const scale=Math.max(.78,Math.min(1.21,1+v.z*.048));
+ n.marker.style.transform='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,0) translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+ n.marker.style.zIndex=String(Math.round(15+v.z));
+ // A stable endpoint is computed only on layout, never on orbital phase.
+ const a=n.anchor;if(!a)return;
+ const lead=a.mobile?Math.max(12,Math.min(34,Math.abs(p.y-a.y)*.25)):Math.max(13,Math.min(45,Math.abs(p.x-a.x)*.25));
+ const elbow=a.mobile?{x:a.x,y:a.y+lead}:{x:a.x+(n.id==='security'?lead:-lead),y:a.y};
+ const d='M '+a.x.toFixed(2)+' '+a.y.toFixed(2)+' L '+elbow.x.toFixed(2)+' '+elbow.y.toFixed(2)+' L '+p.x.toFixed(2)+' '+p.y.toFixed(2);
+ n.connector.setAttribute('d',d);n.signal.setAttribute('d',d);
+ n.signal.style.strokeDashoffset=String(-elapsed*34);
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(w<1||h<1)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);camera.aspect=w/h;const vertical=Math.max(5.5,11.5/camera.aspect);camera.fov=2*Math.atan(vertical/(2*18))*180/Math.PI;camera.position.set(0,0,18);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();earthMat.uniforms.aspect.value=w/h;starMat.uniforms.resolution.value.copy(renderer.getDrawingBufferSize(new T.Vector2()));const samples=config.flatMap(n=>Array.from({length:240},(_,i)=>toScreen(orbit(n,i/240*TAU))));const xs=samples.map(p=>p.x),ys=samples.map(p=>p.y),spanX=Math.max(...xs)-Math.min(...xs),spanY=Math.max(...ys)-Math.min(...ys);stage.dataset.projection=JSON.stringify({ratio:spanX/spanY,spanX,spanY,minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys),coreDiameter:1.98/vertical*h});const p=toScreen(center);mark.style.left=p.x+'px';mark.style.top=p.y+'px';layoutAnchors();if(paused)draw()}
 function draw(){
  if(!renderer)return;
  coreMat.uniforms.clock.value=elapsed;starMat.uniforms.time.value=elapsed;globe.rotation.y=.95+elapsed*.16;reticle.rotation.z=elapsed*.10;
- config.forEach((n,i)=>{const a=n.phase+elapsed*n.speed,v=orbit(n,a);n.body.position.copy(v);n.pulse.position.copy(v.clone().multiplyScalar(.24+.67*((elapsed*.55+i/3)%1)));n.spark.position.copy(orbit(n,a+.56));for(const u of n.uniforms)u.phase.value=(a/TAU+.09)%1;const pos=n.link.geometry.attributes.position;pos.setXYZ(1,v.x,v.y,v.z);pos.needsUpdate=true;n.link.computeLineDistances();const p=toScreen(v);n.label.style.left=p.x+'px';n.label.style.top=p.y+'px';n.label.dataset.side=p.x<stage.clientWidth/2?'left':'right';n.label.style.zIndex=String(Math.round(15+v.z));n.readout.textContent='θ: '+(((a%TAU+TAU)%TAU)*180/Math.PI).toFixed(1)+'°';});
+ config.forEach((n,i)=>{const a=n.phase+elapsed*n.speed,v=orbit(n,a);n.body.position.copy(v);n.pulse.position.copy(v.clone().multiplyScalar(.24+.67*((elapsed*.55+i/3)%1)));n.spark.position.copy(orbit(n,a+.56));for(const u of n.uniforms)u.phase.value=(a/TAU+.09)%1;const pos=n.link.geometry.attributes.position;pos.setXYZ(1,v.x,v.y,v.z);pos.needsUpdate=true;n.link.computeLineDistances();const p=toScreen(v);trackNode(n,p,v);n.readout.textContent='θ: '+(((a%TAU+TAU)%TAU)*180/Math.PI).toFixed(1)+'°';});
  satellites.forEach((s,i)=>{const n=config[(i+1)%3],a=2.1+i*2.9+elapsed*(.16+i*.08),p=orbit(n,a);s.position.copy(p);s.rotation.set(.4+elapsed*.13,-.6+elapsed*.36,a+.8)});
  renderer.clear();renderer.render(earthScene,flatCamera);renderer.clearDepth();renderer.render(scene,camera);
  stage.dataset.frame=String(++frame);
 }
 function tick(t){raf=0;if(paused||document.hidden||!visible){last=0;return}if(last)elapsed+=Math.min(.08,(t-last)/1000);last=t;draw();raf=requestAnimationFrame(tick)}
-function sync(){const running=!paused&&!document.hidden&&visible;stage.dataset.motion=running?'running':'paused';live.textContent=running?'ANIMATION ACTIVE':'PAUSED';pause.hidden=false;pause.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume orbital animation':'Pause orbital animation');if(running&&!raf){last=0;raf=requestAnimationFrame(tick)}else if(!running&&raf){cancelAnimationFrame(raf);raf=0;last=0}}
+function sync(){const running=!disposed&&!paused&&!document.hidden&&visible;stage.dataset.motion=running?'running':'paused';mission.dataset.motion=stage.dataset.motion;live.textContent=running?'ANIMATION ACTIVE':'PAUSED';pause.hidden=false;pause.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume orbital animation':'Pause orbital animation');if(running&&!raf){last=0;raf=requestAnimationFrame(tick)}else if(!running&&raf){cancelAnimationFrame(raf);raf=0;last=0}}
 
 function textureQuality(tex){
  tex.colorSpace=T.SRGBColorSpace;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;
@@ -96,7 +116,14 @@ async function init(){
  earthMat=new T.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},aspect:{value:1}},vertexShader:earthVertex,fragmentShader:earthFragment.replace('#include','\n#include').replace('fragment>}','fragment>\n}'),transparent:true,depthTest:false,depthWrite:false});const earth=new T.Mesh(new T.PlaneGeometry(2,2),earthMat);earth.frustumCulled=false;earthScene.add(earth);
  starMat=makeStars();addOrbits();scene.add(new T.HemisphereLight(0xe0ebff,0x45466a,2.3));const sun=new T.DirectionalLight(0xffe7c4,3.0);sun.position.set(-4,4,7);scene.add(sun);
  addSatellites();
- resize();draw();stage.dataset.sceneEngine='webgl';status.textContent='PERSPECTIVE / ACTIVE';new ResizeObserver(resize).observe(stage);pause.addEventListener('click',()=>{paused=!paused;sync()});document.addEventListener('visibilitychange',sync);if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.02}).observe(stage);sync();requestAnimationFrame(()=>{if(!disposed){loadSatellites();enhanceEarth()}});canvas.addEventListener('webglcontextlost',e=>{disposed=true;e.preventDefault();if(raf)cancelAnimationFrame(raf);canvas.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';pause.hidden=true})
- }catch(e){disposed=true;if(raf)cancelAnimationFrame(raf);renderer?.domElement?.remove();stage.dataset.sceneEngine='fallback';status.textContent='STATIC FALLBACK';console.error('scene-lab:',e)}
+ resize();draw();stage.dataset.sceneEngine='webgl';status.textContent='PERSPECTIVE / ACTIVE';new ResizeObserver(resize).observe(stage);pause.addEventListener('click',()=>{paused=!paused;sync()});document.addEventListener('visibilitychange',sync);if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.02}).observe(stage);sync();requestAnimationFrame(()=>{if(!disposed){loadSatellites();enhanceEarth()}});canvas.addEventListener('webglcontextlost',e=>{disposed=true;e.preventDefault();if(raf)cancelAnimationFrame(raf);canvas.remove();stage.dataset.sceneEngine='fallback';mission.dataset.motion='paused';status.textContent='STATIC FALLBACK';pause.hidden=true})
+ }catch(e){disposed=true;if(raf)cancelAnimationFrame(raf);renderer?.domElement?.remove();stage.dataset.sceneEngine='fallback';mission.dataset.motion='paused';status.textContent='STATIC FALLBACK';console.error('scene-lab:',e)}
 }
+// Pointer motion changes only the distant sky. It never shifts the camera or clickable anchors.
+mission.addEventListener('pointermove',e=>{
+ if(mission.dataset.motion!=='running'||e.pointerType==='touch')return;
+ const r=mission.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ sky.style.setProperty('--parallax-x',(x*16).toFixed(2)+'px');sky.style.setProperty('--parallax-y',(y*12).toFixed(2)+'px')
+});
+mission.addEventListener('pointerleave',()=>{sky.style.setProperty('--parallax-x','0px');sky.style.setProperty('--parallax-y','0px')});
 init();
