@@ -37,7 +37,7 @@ function addOrbits(){
 }
 function toScreen(v){const p=v.clone().project(camera);return {x:(p.x*.5+.5)*stage.clientWidth,y:(-.5*p.y+.5)*stage.clientHeight,z:p.z}}
 function layoutAnchors(){
- const r=stage.getBoundingClientRect(),mobile=stage.clientWidth<=620;
+ const r=stage.getBoundingClientRect(),mobile=matchMedia('(max-width:620px)').matches;
  connectorLayer.setAttribute('viewBox','0 0 '+stage.clientWidth+' '+stage.clientHeight);
  for(const n of config){const b=n.label.getBoundingClientRect();
   n.anchor={x:mobile?b.left-r.left+b.width/2:(n.id==='security'?b.right-r.left:b.left-r.left),y:mobile?b.bottom-r.top:b.top-r.top+b.height/2,mobile};
