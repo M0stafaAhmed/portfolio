@@ -40,3 +40,25 @@ test('independent route and fragment oracle, unique IDs, and navigation recovery
  assert.doesNotMatch(app,/startViewTransition/);
  assert.match(app,/if\(event\.persisted\)reset\(\)/);
 });
+
+test('visibility scheduler preserves visible motion and resumes offscreen targets',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const classes=()=>{const set=new Set();return {add:(x)=>set.add(x),remove:(x)=>set.delete(x),contains:x=>set.has(x),toggle:(x,on)=>on?set.add(x):set.delete(x)}};
+ const make=(top,bottom)=>({classList:classes(),getBoundingClientRect:()=>({top,bottom,width:200,height:bottom-top})});
+ const visible=make(100,250),below=make(1500,1700),filtered=make(0,0);
+ const documentEvents={},windowEvents={},observers=[];
+ const root={classList:classes(),style:{setProperty(){}},scrollHeight:3000,dataset:{theme:'dark'}};
+ const doc={documentElement:root,hidden:false,querySelector:()=>null,querySelectorAll:s=>s.startsWith('.hero-copy')?[visible,below,filtered]:[],addEventListener:(n,fn)=>documentEvents[n]=fn};
+ const env={document:doc,window:{},innerHeight:900,scrollY:0,addEventListener:(n,fn)=>windowEvents[n]=fn,setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,matchMedia:()=>({matches:false}),IntersectionObserver:class{constructor(cb,opts){this.callback=cb;this.opts=opts;this.targets=[];observers.push(this)}observe(t){this.targets.push(t)}unobserve(){}}};
+ env.window.IntersectionObserver=env.IntersectionObserver;
+ runInNewContext(readFileSync('dist/assets/app.js','utf8'),env);
+ assert.ok(root.classList.contains('motion-managed'));assert.ok(visible.classList.contains('motion-near'));assert.ok(!below.classList.contains('motion-near'));assert.ok(!filtered.classList.contains('motion-near'));
+ assert.equal(observers[0].targets.length,3);assert.equal(observers[0].opts.rootMargin,'64px 0px');
+ observers[0].callback([{target:visible,isIntersecting:false},{target:below,isIntersecting:true}]);
+ assert.ok(!visible.classList.contains('motion-near'));assert.ok(below.classList.contains('motion-near'));
+ doc.hidden=true;documentEvents.visibilitychange();assert.ok(root.classList.contains('motion-paused'));
+ doc.hidden=false;documentEvents.visibilitychange();assert.ok(!root.classList.contains('motion-paused'));
+ // No IntersectionObserver: still visible, CSS remains default motion.
+ root.classList.remove('motion-managed');env.window={};runInNewContext(readFileSync('dist/assets/app.js','utf8'),env);assert.ok(!root.classList.contains('motion-managed'));
+ const css=readFileSync('dist/assets/styles.css','utf8');assert.match(css,/\.motion-managed \.project-art:not\(\.motion-near\) \.art-signal/);assert.match(css,/animation-play-state:paused/);assert.match(css,/transition:transform 160ms/);assert.match(css,/curtain-out 340ms/);
+});
