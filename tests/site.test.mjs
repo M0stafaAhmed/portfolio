@@ -7,7 +7,7 @@ test('signature identity, motion and verified contact wiring',()=>{
  assert.match(home,/ma-monogram/);assert.match(home,/signal-marquee/);assert.match(home,/route-curtain/);
  assert.match(contact,/href="mailto:[^"]+"/);assert.match(contact,/href="tel:\+20[0-9]+"/);
  assert.match(contact,/Cairo, Egypt/);assert.match(contact,/linkedin\.com\/in\//);assert.match(contact,/github\.com\/M0stafaAhmed/);
- for(const f of ['space-grotesk-bold.woff','dm-sans-regular.woff','dm-sans-bold.woff','space-grotesk-OFL.txt','dm-sans-OFL.txt'])assert.ok(existsSync('dist/assets/fonts/'+f),f);
+ for(const f of ['space-grotesk-bold-a257f5b036.woff','dm-sans-regular-c1c2b86bdd.woff','dm-sans-bold-5641b5d26d.woff','space-grotesk-OFL.txt','dm-sans-OFL.txt'])assert.ok(existsSync('dist/assets/fonts/'+f),f);
  assert.match(app,/location\.assign/);assert.match(app,/IntersectionObserver/);assert.match(app,/pageshow/);
  for(const p of paths){const html=readFileSync(p,'utf8');assert.match(html,/class="route-curtain"/);assert.match(html,/class="ambient"/)}
 });
