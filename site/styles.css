@@ -102,13 +102,22 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
  .contact-hero h1{font-size:clamp(2.55rem,12.5vw,3.35rem)}
 }
 
-/* Temporary review controls. Only the shared homepage exposes this chooser. */
-.theme-preview{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:11px 3px 11px 3px;background:var(--panel);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.theme-preview-heading{display:grid;gap:2px}.theme-preview-heading strong{font:700 15px "Space Grotesk",sans-serif}.theme-preview-heading small{color:var(--muted);font-size:11px}.theme-preview-buttons{display:flex;gap:7px;flex-wrap:wrap}
-.theme-preview-buttons button{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px 2px 7px 2px;font-size:12px;font-weight:700;text-align:left;transition:background-color .18s,border-color .18s}
-.theme-preview-buttons button span{color:var(--accent);font:650 10px ui-monospace,monospace;margin-right:5px}
-.theme-preview-buttons button:hover,.theme-preview-buttons button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
-@media(max-width:650px){.theme-preview-buttons{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.theme-preview{padding:12px;margin-top:12px}}
+/* Shared display settings, accessible controls and no permanent preview toolbar. */
+.header-controls{display:flex;align-items:center;gap:8px;min-width:0}
+.site-settings{position:relative;color:var(--text)}
+.site-settings summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:43px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:13px;font-weight:650}
+.site-settings summary::-webkit-details-marker{display:none}.site-settings summary svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.site-settings summary:focus-visible,.settings-panel select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.site-settings[open] summary{border-color:var(--accent)}
+.settings-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(306px,calc(100vw - 32px));padding:17px;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px 3px 14px 3px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.settings-panel h2{font-size:21px;line-height:1.2;margin:0}.settings-panel>label{font-size:13px;font-weight:700}
+.settings-panel select,.settings-preview{width:100%;min-height:44px;padding:8px 10px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px}
+.settings-preview{cursor:pointer;color:var(--accent);font-weight:700}.settings-preview:hover{border-color:var(--accent)}
+.motion-setting{display:flex;gap:10px;align-items:flex-start;cursor:pointer;border-top:1px solid var(--line);padding-top:13px}
+.motion-setting input{accent-color:var(--primary);width:18px;height:18px;flex:none;margin-top:3px}
+.motion-setting small,.settings-note{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1.45;margin:3px 0 0}
+@media(max-width:650px){.header-controls{order:1;margin-left:auto;gap:6px}.header-controls .theme{margin-left:0}.site-settings summary{padding:7px 8px}.site-settings summary span{display:none}}
+@media(max-width:380px){.header-controls .theme{padding:5px 8px;gap:4px}}
 /* Shared, non-interactive viewport layer; no snapshots, no duplicated page. */
 .theme-shutter{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden;visibility:hidden;isolation:isolate;--shutter-time:820ms;--plate-a:#16152d;--plate-b:#42307a;--plate-c:#15465f;--plate-ink:#f0e7ff;--plate-line:#b698ff}
 :root[data-theme-target=light] .theme-shutter{--plate-a:#f2edf9;--plate-b:#dcdafa;--plate-c:#d8ecf5;--plate-ink:#27213f;--plate-line:#7755aa}
@@ -138,3 +147,28 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
    Do not replace a chosen comparison animation with a different one. */
 [data-theme-effect=fade] .theme-shutter::before{animation:theme-chroma var(--shutter-time) ease-in-out both}
 @keyframes theme-chroma{0%,100%{opacity:0}42%,58%{opacity:1}}
+
+/* Signal Architecture — an original moving circuit/wave field derived from the hero. */
+.theme-signal{position:absolute;inset:0;display:none;overflow:hidden;opacity:0;pointer-events:none;color:var(--plate-line);background:radial-gradient(ellipse at 50% 55%,var(--plate-b),var(--plate-a) 75%)}
+.theme-signal svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.ts-waves{transform-origin:center;opacity:.9}.ts-circuit{opacity:.46}.ts-pulses{opacity:.9}
+.ts-monogram{opacity:0;transform-origin:center}
+.ts-label{position:absolute;inset:24px 28px auto;display:flex;justify-content:space-between;gap:10px;font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:var(--plate-ink)}
+.ts-label i{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:#72d8ef}
+[data-theme-effect=signal] .theme-shutter{--shutter-time:1120ms}
+[data-theme-effect=signal] .theme-shutter-mark{display:none}
+[data-theme-effect=signal] .theme-signal{display:block;animation:ts-field 1120ms ease-in-out both}
+[data-theme-effect=signal] .ts-waves{animation:ts-wave-travel 1120ms var(--ease) both}
+[data-theme-effect=signal] .ts-circuit{animation:ts-circuit-energize 1120ms ease-in-out both}
+[data-theme-effect=signal] .ts-pulses{animation:ts-pulse-travel 1120ms linear both}
+[data-theme-effect=signal] .ts-monogram{animation:ts-monogram-arrival 1120ms var(--ease) both}
+@keyframes ts-field{0%{opacity:0}39%,61%{opacity:1}100%{opacity:0}}
+@keyframes ts-wave-travel{0%{transform:translate(-145px,65px) skewY(-3deg);opacity:.15}42%,58%{opacity:1}100%{transform:translate(175px,-60px) skewY(3deg);opacity:.15}}
+@keyframes ts-circuit-energize{0%,100%{opacity:.12}39%,61%{opacity:.78}}
+@keyframes ts-pulse-travel{0%{stroke-dashoffset:300;opacity:.2}35%,72%{opacity:1}100%{stroke-dashoffset:-950;opacity:.2}}
+@keyframes ts-monogram-arrival{0%,18%{opacity:0;transform:scale(.89)}40%,58%{opacity:1;transform:scale(1)}86%,100%{opacity:0;transform:scale(1.08)}}
+@media(max-width:650px){.ts-label{inset:16px 12px auto;font-size:8px;letter-spacing:.08em}}
+/* An explicit user choice takes precedence over decorative CSS/JS motion. */
+:root[data-motion=off],:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}
+:root[data-motion=off] .route-curtain,:root[data-motion=off] .theme-shutter{visibility:hidden!important}
+:root[data-motion=off] .kinetic-art{transform:none}
