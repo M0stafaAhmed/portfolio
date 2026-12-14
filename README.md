@@ -1,35 +1,27 @@
-# Mostafa Ahmed — Engineering Atlas
+# Mostafa Ahmed — MA / Signal
+A static multi-page engineering portfolio covering cybersecurity, systems engineering and independent AI research. One canonical homepage and one shared navigation, appearance and motion architecture.
 
-Portfolio V2 review candidate. Static HTML generated from a dependency-free Node.js build; client JavaScript is optional enhancement for theme and project filtering.
-
-## Build and test
-
+## Build and verify
 Requires Node.js 22 or newer.
 
-```sh
-node build.mjs
-node --test tests/site.test.mjs
-python -m http.server 8000 --directory dist
-```
+    node build.mjs
+    node --test tests/site.test.mjs
+    python -m http.server 8000 --directory dist
 
-Vercel builds and publishes only `dist/`. Production promotion requires owner approval. The original root index.html, styles.css and script.js are preserved as the pre-V2 source baseline; they are not served by the V2 build. Historical Firebase config is retained but is not used by the Vercel build.
+Vercel serves only `dist/`. The build produces 24 pages and local assets; no external font or rendering-library runtime is required. Production promotion requires owner approval.
 
-## Evidence and privacy
+## Architecture
+- `build.mjs`: canonical page generation and project manifest; `site/project-details.mjs`: engineering case-study detail.
+- `site/kinetic.mjs`: original SVG artwork and Signal Architecture transition; `site/styles.css`: shared responsive layout and motion.
+- `site/theme.js` and `site/app.js`: theme, saved display settings, opt-out, viewport-scoped animation, navigation and project search.
+- `tests/site.test.mjs`: independent route/link/fragment checks, settings and visibility recovery contracts.
+- `tests/kinetic_browser.py`: browser regression for the current portfolio; the verification workflow runs Chromium, Firefox and WebKit.
+- `docs/phase5-verification.md`: observed acceptance evidence and limitations.
 
-Project case studies describe public source and supported public professional evidence. Independent AI research is represented at a general discipline level only. No private engagement records, unpublished research source, personal documents, access credentials or unverified qualifications are included. Application-generated course records are not accredited certifications.
+Historical original and rejected orbital/scene-lab source, assets and experiments remain in repository history/source for provenance; none is copied to the deployed build. The historical asset/scene workflows remain restricted to their development branch; they are not the active product gate.
 
-## Profiling
+## Professional evidence
+Project access labels distinguish public, private and local work; private case studies provide high-level explanations without distributing private source, logs, datasets or model weights. Published metrics are source-backed snapshots with limitations, not independent new benchmarks. Design and font references are accessible on the credits page.
 
-`tools/profile_portfolio.py` measures repeated cold/warm desktop and emulated-mobile browser samples. Use matched environments and exact revision labels. Do not treat source size, lab results or browser callback intervals as field performance or GPU measurements. See the verification workflow for repeatable matched baseline/candidate runs.
-
-## License
-
-Proprietary; all rights reserved. See LICENSE for terms and third-party boundaries.
-
-## Phase 1 cinematic asset foundation
-
-`site/space/manifest.json` pins the imported Earth texture, NASA TDRS GLB and Three.js r180 modules by exact source Git blob SHA. `site/space-assets.mjs` checks hashes and copies only reviewed assets. The optional image acquisition workflow validates bounded public source downloads, converts them to WebP, records hashes and commits only the approved asset outputs to the unchanged development branch. The regular build never downloads remote assets. All images are locally hosted; visible credits accompany the hero. The optional WebGL globe renders a static texture prototype; CSS fallback remains available. The TDRS asset and GLTFLoader are staged for Phase 2/3, with a browser parse contract. Orbital motion is enabled by default even under system reduced motion; a persistent site pause control is available, while ordinary UI reduced-motion preferences are retained. See `docs/phase1-rendering.md` for gates and limitations.
-
-## Phase 2 cinematic composition
-
-`site/cinematic.css` implements the full-viewport visual composition. `site/globe.js` uses one optional WebGL2 context to create a textured central globe, a curved day/night-map Earth horizon with atmospheric shader, and two satellite sprites rendered from the pinned NASA GLB. The static photo, CSS globe and vector satellites remain functional fallbacks. Rendering is one-time per page, not the Phase 3 motion engine. See `docs/phase2-cinematic.md` for acceptance and limitations.
+## Release
+Review-branch previews are separate from production. Run current static/browser checks, review the exact candidate, and obtain owner approval before merging. Browser lab timing is not a physical-device or GPU benchmark.
