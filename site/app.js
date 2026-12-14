@@ -1,8 +1,9 @@
 (()=>{
  const root=document.documentElement,theme=document.querySelector(".theme");
  const syncTheme=()=>{const light=root.dataset.theme==="light";if(theme){theme.setAttribute("aria-label","Switch to "+(light?"dark":"light")+" theme");theme.querySelector(".theme-label").textContent=light?"Light":"Dark"}};
+ let activeThemeTransition=null;
  const changeTheme=()=>{const next=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=next;try{localStorage.setItem("atlas-theme",next)}catch{}syncTheme()};
- if(theme){theme.hidden=false;syncTheme();theme.addEventListener("click",()=>{const r=theme.getBoundingClientRect();root.style.setProperty("--theme-x",r.x+r.width/2+"px");root.style.setProperty("--theme-y",r.y+r.height/2+"px");if(document.startViewTransition){document.startViewTransition(changeTheme)}else changeTheme()})}
+ if(theme){theme.hidden=false;syncTheme();theme.addEventListener("click",()=>{const r=theme.getBoundingClientRect();root.style.setProperty("--theme-x",r.x+r.width/2+"px");root.style.setProperty("--theme-y",r.y+r.height/2+"px");if(document.startViewTransition){activeThemeTransition?.skipTransition();const transition=document.startViewTransition(changeTheme);activeThemeTransition=transition;const release=()=>{if(activeThemeTransition===transition)activeThemeTransition=null};transition.finished.then(release,release)}else changeTheme()})}
  let scrollScheduled=false;
  const updateProgress=()=>{scrollScheduled=false;const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty("--scroll-progress",(max>0?Math.min(1,Math.max(0,scrollY/max)):0).toFixed(4))};
  const scheduleProgress=()=>{if(!scrollScheduled){scrollScheduled=true;requestAnimationFrame(updateProgress)}};
@@ -14,7 +15,7 @@
  document.addEventListener("click",event=>{
    const a=event.target.closest("a[href]");if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.hasAttribute("download")||a.target&&a.target!=="_self")return;
    const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.protocol!=="https:"&&url.protocol!=="http:"||url.pathname===location.pathname&&url.search===location.search||!url.pathname.endsWith("/")&&!url.pathname.endsWith("404.html"))return;
-   event.preventDefault();clearTimeout(navTimer);root.classList.remove("page-arrival");root.classList.add("route-leaving");
+   event.preventDefault();activeThemeTransition?.skipTransition();clearTimeout(navTimer);root.classList.remove("page-arrival");root.classList.add("route-leaving");
    try{sessionStorage.setItem("ma-arrival",url.pathname+url.search)}catch{}
    navTimer=setTimeout(()=>{location.assign(url.href);setTimeout(reset,1800)},260)
  });
