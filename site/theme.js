@@ -1,1 +1,1 @@
-(()=>{try{const value=localStorage.getItem("atlas-theme");document.documentElement.dataset.theme=value==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}})();
+(()=>{const root=document.documentElement;try{const value=localStorage.getItem("atlas-theme");root.dataset.theme=value==="light"?"light":"dark"}catch{root.dataset.theme="dark"}try{if(sessionStorage.getItem("ma-arrival")===location.pathname+location.search){root.classList.add("page-arrival");sessionStorage.removeItem("ma-arrival")}}catch{}})();

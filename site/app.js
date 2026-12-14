@@ -1,1 +1,35 @@
-(()=>{const root=document.documentElement,theme=document.querySelector(".theme");if(theme){const sync=()=>{const light=root.dataset.theme==="light";theme.setAttribute("aria-label","Switch to "+(light?"dark":"light")+" theme");theme.querySelector(".theme-label").textContent=light?"Light":"Dark"};theme.hidden=false;sync();theme.addEventListener("click",()=>{const next=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=next;try{localStorage.setItem("atlas-theme",next)}catch{}sync()})}const filters=document.querySelector(".filters");if(!filters)return;const input=document.querySelector("#project-search"),buttons=[...filters.querySelectorAll("[data-filter]")],cards=[...document.querySelectorAll("#project-grid .project")],result=document.querySelector("#filter-result"),empty=document.querySelector("#empty");let selected="all";const apply=()=>{let n=0;const q=input.value.trim().toLowerCase();for(const card of cards){const match=(selected==="all"||card.dataset.domain===selected)&&card.dataset.search.includes(q);card.hidden=!match;if(match)n++}result.textContent=n+" of "+cards.length+" projects";empty.hidden=n!==0;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)))};filters.hidden=false;input.addEventListener("input",apply);buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;apply()}));apply()})();
+(()=>{
+ const root=document.documentElement,theme=document.querySelector(".theme");
+ const syncTheme=()=>{const light=root.dataset.theme==="light";if(theme){theme.setAttribute("aria-label","Switch to "+(light?"dark":"light")+" theme");theme.querySelector(".theme-label").textContent=light?"Light":"Dark"}};
+ const changeTheme=()=>{const next=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=next;try{localStorage.setItem("atlas-theme",next)}catch{}syncTheme()};
+ if(theme){theme.hidden=false;syncTheme();theme.addEventListener("click",()=>{const r=theme.getBoundingClientRect();root.style.setProperty("--theme-x",r.x+r.width/2+"px");root.style.setProperty("--theme-y",r.y+r.height/2+"px");if(document.startViewTransition){document.startViewTransition(changeTheme)}else changeTheme()})}
+ let scrollScheduled=false;
+ const updateProgress=()=>{scrollScheduled=false;const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty("--scroll-progress",(max>0?Math.min(1,Math.max(0,scrollY/max)):0).toFixed(4))};
+ const scheduleProgress=()=>{if(!scrollScheduled){scrollScheduled=true;requestAnimationFrame(updateProgress)}};
+ updateProgress();addEventListener("scroll",scheduleProgress,{passive:true});addEventListener("resize",scheduleProgress,{passive:true});
+ // Same-origin cross-document motion, normal links are the no-JS fallback. No intercept for modifier clicks, external links, or in-page anchors.
+ let navTimer=0;const reset=()=>{clearTimeout(navTimer);root.classList.remove("route-leaving","page-arrival")};
+ addEventListener("pageshow",event=>{if(event.persisted)reset();scheduleProgress()});
+ setTimeout(()=>root.classList.remove("page-arrival"),550);
+ document.addEventListener("click",event=>{
+   const a=event.target.closest("a[href]");if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.hasAttribute("download")||a.target&&a.target!=="_self")return;
+   const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.protocol!=="https:"&&url.protocol!=="http:"||url.pathname===location.pathname&&url.search===location.search||!url.pathname.endsWith("/")&&!url.pathname.endsWith("404.html"))return;
+   event.preventDefault();clearTimeout(navTimer);root.classList.remove("page-arrival");root.classList.add("route-leaving");
+   try{sessionStorage.setItem("ma-arrival",url.pathname+url.search)}catch{}
+   navTimer=setTimeout(()=>{location.assign(url.href);setTimeout(reset,1800)},260)
+ });
+ const reveal=document.querySelectorAll(".band,.project,.discipline-link,.contact-channel,.timeline article,.route-intro");
+ if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("reveal-active");observer.unobserve(entry.target)}},{threshold:.08});reveal.forEach(el=>observer.observe(el))}
+ if(matchMedia("(pointer:fine)").matches){
+   document.querySelectorAll("[data-tilt]").forEach(el=>{let frame=0;let last;
+    const draw=()=>{frame=0;if(!last)return;const r=el.getBoundingClientRect();if(!r.width||!r.height)return;const x=Math.max(0,Math.min(1,(last.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(last.clientY-r.top)/r.height));el.style.setProperty("--px",x*100+"%");el.style.setProperty("--py",y*100+"%");el.style.setProperty("--tx",(x-.5)*12+"px");el.style.setProperty("--ty",(y-.5)*10+"px")};
+    el.addEventListener("pointermove",e=>{last=e;if(!frame)frame=requestAnimationFrame(draw)});el.addEventListener("pointerleave",()=>{last=null;cancelAnimationFrame(frame);frame=0;el.style.setProperty("--px","50%");el.style.setProperty("--py","50%");el.style.setProperty("--tx","0px");el.style.setProperty("--ty","0px")})
+   })
+ }
+ const filters=document.querySelector(".filters");
+ if(filters){const input=document.querySelector("#project-search"),buttons=[...filters.querySelectorAll("[data-filter]")],cards=[...document.querySelectorAll("#project-grid .project")],result=document.querySelector("#filter-result"),empty=document.querySelector("#empty");let selected="all";
+  const apply=()=>{let n=0;const q=input.value.trim().toLowerCase();for(const card of cards){const match=(selected==="all"||card.dataset.domain===selected)&&card.dataset.search.includes(q);card.hidden=!match;if(match)n++}result.textContent=n+" of "+cards.length+" projects";empty.hidden=n!==0;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===selected)));scheduleProgress()};
+  filters.hidden=false;input.addEventListener("input",apply);buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;apply()}));apply()
+ }
+ document.querySelectorAll("[data-copy]").forEach(button=>{if(!navigator.clipboard?.writeText)return;button.hidden=false;button.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(button.dataset.copy);button.textContent="Copied";setTimeout(()=>button.textContent="Copy email",1700)}catch{button.textContent="Copy unavailable — select the address"}})})
+})();
