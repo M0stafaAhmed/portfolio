@@ -93,3 +93,10 @@ test('persistent shared settings, five distinct transitions, instant and all-mot
  assert.match(css,/data-theme-effect=signal[^]*?animation:ts-field/);assert.match(css,/data-motion=off[^]*?animation:none!important/);
  for(const p of paths){const page=readFileSync(p,'utf8');assert.match(page,/class="theme-shutter" aria-hidden="true"/);assert.match(page,/class="site-settings" hidden/);assert.doesNotMatch(page,/class="theme-preview"/);for(const id of ['signal','shutter','prism','gate','fade','none'])assert.match(page,new RegExp('<option value="'+id+'"'))}
 });
+
+test('mobile settings panel uses full header as containing block and stays closed when not selected',()=>{
+ const css=readFileSync('dist/assets/styles.css','utf8');
+ assert.match(css,/\.site-settings:not\(\[open\]\) \.settings-panel\{display:none\}/);
+ assert.match(css,/\.site-settings\{position:static\}/);
+ assert.match(css,/\.settings-panel\{top:calc\(100% \+ 6px\);right:16px;width:min\(306px,calc\(100% - 32px\)\)/);
+});

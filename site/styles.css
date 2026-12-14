@@ -172,3 +172,13 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
 :root[data-motion=off],:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}
 :root[data-motion=off] .route-curtain,:root[data-motion=off] .theme-shutter{visibility:hidden!important}
 :root[data-motion=off] .kinetic-art{transform:none}
+
+/* Release QA: anchor the mobile settings panel to the full sticky header,
+   not the narrow icon, so its left edge cannot fall outside the viewport. */
+.site-settings:not([open]) .settings-panel{display:none}
+@media(max-width:650px){
+ .header-controls .theme{order:0}
+ .site-settings{position:static}
+ .settings-panel{top:calc(100% + 6px);right:16px;width:min(306px,calc(100% - 32px));max-height:calc(100dvh - 155px)}
+ .nav-wrap nav{min-width:0;max-width:100%;flex-basis:100%}
+}
