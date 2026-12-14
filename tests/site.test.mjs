@@ -19,3 +19,14 @@ test('AI research inventory preserves access and evidence boundaries',()=>{
  const home=readFileSync('dist/index.html','utf8');assert.match(home,/href="\/projects\/nyx\/"/);
  const ai=readFileSync('dist/expertise/index.html','utf8');assert.match(ai,/Access labels describe source availability/);
 });
+test('expanded engineering evidence and dated evolving method count',()=>{
+ const projectPaths=paths.filter(p=>/^dist\/projects\/[^/]+\/index.html$/.test(p));
+ assert.equal(projectPaths.length,17);
+ for(const file of projectPaths){const html=readFileSync(file,'utf8');assert.match(html,/Engineering highlights/,file);assert.ok((html.match(/class="detail-point"/g)||[]).length>=4,file)}
+ const thinking=readFileSync('dist/projects/thinking-framework/index.html','utf8');
+ assert.match(thinking,/211\+/);assert.match(thinking,/14 December 2026/);assert.match(thinking,/expanding research catalog/);assert.doesNotMatch(thinking,/197 registered/);
+ assert.match(readFileSync('dist/projects/nyx-decision-model/index.html','utf8'),/691/);
+ const reference=readFileSync('dist/projects/linux/index.html','utf8');assert.match(reference,/90 total entries/);
+ assert.match(readFileSync('dist/projects/zsh/index.html','utf8'),/105 level-assessment questions/);
+ assert.match(readFileSync('dist/projects/logspire/index.html','utf8'),/Private source/);
+});

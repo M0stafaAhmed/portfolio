@@ -69,3 +69,12 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
 .private-source-note{display:inline-flex;align-items:center;border:1px dashed var(--line);border-radius:6px;padding:10px 13px;color:var(--muted);font-size:12px}
 .featured-work .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){.featured-work .featured-grid{grid-template-columns:1fr}.project-badges{justify-content:flex-start}}
+/* Additional case-study evidence stays within the approved Signal visual system. */
+.detail-highlights{display:grid;gap:10px;padding:5px 0}
+.detail-point{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:14px;padding:15px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px 3px 10px 3px;transition:border-color .22s,transform .22s}
+.detail-point:hover{border-color:var(--tone,var(--accent));transform:translateX(2px)}
+.detail-index{display:grid;place-items:center;height:32px;font:650 11px/1 ui-monospace,monospace;color:var(--tone,var(--accent));background:color-mix(in srgb,var(--tone,var(--accent)) 10%,var(--panel));border:1px solid var(--line);border-radius:5px}
+.detail-point h3{font-size:17px;font-weight:700;line-height:1.25;margin:1px 0 5px}
+.detail-point p{font-size:14px;margin:0;line-height:1.6}
+.case-source-links{display:flex;flex-wrap:wrap;gap:13px;margin:16px 0}
+@media(max-width:650px){.detail-point{padding:12px;grid-template-columns:29px minmax(0,1fr);gap:9px}.detail-index{height:29px}.detail-point h3{font-size:16px}}
