@@ -182,3 +182,7 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
  .settings-panel{top:calc(100% + 6px);right:16px;width:min(306px,calc(100% - 32px));max-height:calc(100dvh - 155px)}
  .nav-wrap nav{min-width:0;max-width:100%;flex-basis:100%}
 }
+@media(max-width:650px){
+ .site-header nav a:first-child:before{left:0}
+ .site-header nav a:last-child:before{right:0}
+}

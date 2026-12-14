@@ -100,3 +100,8 @@ test('mobile settings panel uses full header as containing block and stays close
  assert.match(css,/\.site-settings\{position:static\}/);
  assert.match(css,/\.settings-panel\{top:calc\(100% \+ 6px\);right:16px;width:min\(306px,calc\(100% - 32px\)\)/);
 });
+test('mobile edge navigation hover highlight remains inside the wrapper',()=>{
+ const css=readFileSync('dist/assets/styles.css','utf8');
+ assert.match(css,/\.site-header nav a:first-child:before\{left:0\}/);
+ assert.match(css,/\.site-header nav a:last-child:before\{right:0\}/);
+});
