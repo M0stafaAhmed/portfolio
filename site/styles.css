@@ -60,7 +60,7 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
 .contact-hero{padding:70px 0 45px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:35px}.contact-hero h1{font-size:clamp(3.4rem,7vw,6.8rem);letter-spacing:-.075em;line-height:.98;margin:16px 0 22px;animation:hero-enter .7s var(--ease) both}.contact-hero h1 em{font-style:normal;background:var(--signature);background-clip:text;color:transparent}.contact-name{color:var(--sub);font-size:14px}.contact-name span{color:var(--accent);margin-inline:6px}.contact-signal{border:1px solid var(--line);border-radius:20px 3px 20px 3px;padding:24px;background:var(--panel);overflow:hidden}.contact-signal .route-art svg{min-height:210px;animation:signal-breathe 4s ease-in-out infinite alternate}@keyframes signal-breathe{from{transform:scale(.98)}to{transform:scale(1.025)}}.contact-signal-caption{display:flex;align-items:center;gap:9px;color:var(--sub);font:10px/1 ui-monospace,monospace;letter-spacing:1.6px}.contact-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px 0 40px}.contact-channel{border:1px solid var(--line);background:var(--panel);padding:25px;border-radius:12px 3px 12px 3px;min-width:0;transition:border-color .2s,transform .2s}.contact-channel:hover{border-color:var(--accent);transform:translateY(-3px)}.contact-channel.email-channel{background:linear-gradient(110deg,color-mix(in srgb,var(--security) 11%,var(--panel)),var(--panel))}.contact-channel h2{font-size:25px;letter-spacing:-.03em;margin:8px 0}.contact-value{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text);font-size:clamp(1rem,2vw,1.3rem);overflow-wrap:anywhere}.contact-value svg{width:16px;height:16px;color:var(--accent)}.copy-contact{margin-top:12px;border:1px solid var(--line);color:var(--muted);background:var(--panel2);border-radius:6px;padding:6px 10px;font-size:12px;display:block}.footer-mail{font-size:13px;overflow-wrap:anywhere}
 .route-curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;background:linear-gradient(115deg,#121020,#482883 50%,#123c58);transform:translate3d(0,102%,0);transition:transform 160ms var(--ease);visibility:hidden}.route-curtain span{color:#e4d7ff;width:86px;opacity:.9}.route-curtain svg{width:100%;display:block}.route-leaving .route-curtain{visibility:visible;transform:translate3d(0,0,0)}.page-arrival .route-curtain{visibility:visible;animation:curtain-out 340ms var(--ease) both}@keyframes curtain-out{0%{transform:translate3d(0,0,0);visibility:visible}99%{visibility:visible}100%{transform:translate3d(0,-102%,0);visibility:hidden}}
 .reveal-active{animation:section-reveal .66s var(--ease) both;animation-delay:var(--reveal-delay,0ms)}@keyframes section-reveal{from{opacity:.45;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-.theme-changing::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:radial-gradient(circle at var(--theme-x,95vw) var(--theme-y,40px),color-mix(in srgb,var(--accent) 20%,transparent),transparent 75%);animation:theme-reveal 650ms var(--ease) both}@keyframes theme-reveal{from{clip-path:circle(0 at var(--theme-x,95vw) var(--theme-y,40px));opacity:.9}to{clip-path:circle(150vmax at var(--theme-x,95vw) var(--theme-y,40px));opacity:0}}
+
 @media(max-width:960px){.hero{min-height:0;gap:24px;padding-top:55px}.hero h1{font-size:clamp(3.9rem,9.2vw,6.8rem)}.career-journey{gap:25px}.page-intro.route-intro{min-height:200px}}
 @media(max-width:650px){.brand-symbol{width:38px;height:31px}.brand-name{font-size:18px}.hero{grid-template-columns:1fr;padding:34px 0 24px;gap:23px}.hero h1{font-size:clamp(3.7rem,14.8vw,5.5rem);margin:19px 0}.identity-visual{border-radius:16px 3px 16px 3px}.visual-top,.visual-bottom{font-size:9px;letter-spacing:.2px}.signal-marquee{margin-bottom:18px}.discipline-strip,.discipline-index{grid-template-columns:1fr}.page-intro.route-intro{grid-template-columns:1fr;gap:8px;padding:34px 0 24px;min-height:0}.page-intro.route-intro h1{font-size:clamp(2.8rem,11vw,4.4rem)}.route-intro .route-art{max-width:220px;margin:0 auto}.route-intro .route-art svg{max-height:90px}.project-art{height:150px}body[data-route="/projects/"] #project-grid{grid-template-columns:1fr}body[data-route="/projects/"] #project-grid .project-art{height:155px}.career-journey{grid-template-columns:1fr;gap:15px}.career-intro{position:static;padding:0}.career-intro h2{font-size:2.2rem}.contact-hero{grid-template-columns:1fr;gap:20px;padding:36px 0 24px}.contact-hero h1{font-size:clamp(3.35rem,12vw,4.9rem)}.contact-signal{padding:16px}.contact-signal .route-art svg{min-height:110px;max-height:150px}.contact-channels{grid-template-columns:1fr}.contact-channel{padding:20px}.contact-value{font-size:1rem}.visual-bottom{padding:10px}.ambient svg{opacity:.26}}
 /* Access describes publication boundary independently of maturity. */
@@ -80,7 +80,7 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
 @media(max-width:650px){.detail-point{padding:12px;grid-template-columns:29px minmax(0,1fr);gap:9px}.detail-index{height:29px}.detail-point h3{font-size:16px}}
 
 /* Nonblocking theme feedback: keep controls operable throughout the reveal. */
-.theme-changing body,.theme-changing .site-header,.theme-changing .theme,.theme-changing .project,.theme-changing .domain,.theme-changing .discipline-link,.theme-changing .case-aside,.theme-changing .detail-point,.theme-changing .contact-channel{transition:background-color .24s ease,color .24s ease,border-color .24s ease}
+
 
 /* Phase 5: suspend perpetual motion outside the viewport and while the tab is hidden.
    The visible Signal design, artwork, and interaction timings otherwise remain intact. */
@@ -100,4 +100,43 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
  .visual-bottom{gap:5px;flex-wrap:wrap;justify-content:space-between}
  .visual-bottom span{gap:3px}
  .contact-hero h1{font-size:clamp(2.55rem,12.5vw,3.35rem)}
+}
+
+/* Temporary review controls. Only the shared homepage exposes this chooser. */
+.theme-preview{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:11px 3px 11px 3px;background:var(--panel);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.theme-preview-heading{display:grid;gap:2px}.theme-preview-heading strong{font:700 15px "Space Grotesk",sans-serif}.theme-preview-heading small{color:var(--muted);font-size:11px}.theme-preview-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.theme-preview-buttons button{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px 2px 7px 2px;font-size:12px;font-weight:700;text-align:left;transition:background-color .18s,border-color .18s}
+.theme-preview-buttons button span{color:var(--accent);font:650 10px ui-monospace,monospace;margin-right:5px}
+.theme-preview-buttons button:hover,.theme-preview-buttons button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+@media(max-width:650px){.theme-preview-buttons{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.theme-preview{padding:12px;margin-top:12px}}
+/* Shared, non-interactive viewport layer; no snapshots, no duplicated page. */
+.theme-shutter{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden;visibility:hidden;isolation:isolate;--shutter-time:820ms;--plate-a:#16152d;--plate-b:#42307a;--plate-c:#15465f;--plate-ink:#f0e7ff;--plate-line:#b698ff}
+:root[data-theme-target=light] .theme-shutter{--plate-a:#f2edf9;--plate-b:#dcdafa;--plate-c:#d8ecf5;--plate-ink:#27213f;--plate-line:#7755aa}
+.theme-changing .theme-shutter{visibility:visible}
+.theme-shutter::before,.theme-shutter::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(135deg,var(--plate-a),var(--plate-b) 55%,var(--plate-c))}
+.theme-shutter-mark{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;color:var(--plate-ink);opacity:0;pointer-events:none}
+.theme-shutter-mark svg{width:clamp(75px,12vw,125px);height:auto}.theme-shutter-mark small{font:700 10px ui-monospace,monospace;letter-spacing:.23em;white-space:nowrap}
+.theme-changing .theme-shutter-mark{animation:theme-mark var(--shutter-time) linear both}
+@keyframes theme-mark{0%,31%,66%,100%{opacity:0}42%,56%{opacity:1}}
+/* 01: stagger opposing diagonal plates, overlap at the theme-swap midpoint. */
+[data-theme-effect=shutter] .theme-shutter::before{opacity:1;clip-path:polygon(0 0,65% 0,45% 100%,0 100%);background:linear-gradient(125deg,var(--plate-a),var(--plate-b));animation:theme-shutter-left var(--shutter-time) var(--ease) both}
+[data-theme-effect=shutter] .theme-shutter::after{opacity:1;clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%);background:linear-gradient(125deg,var(--plate-b),var(--plate-c));animation:theme-shutter-right var(--shutter-time) var(--ease) both}
+@keyframes theme-shutter-left{0%{transform:translateX(-105%)}42%,58%{transform:translateX(0)}100%{transform:translateX(-105%)}}
+@keyframes theme-shutter-right{0%{transform:translateX(105%)}42%,58%{transform:translateX(0)}100%{transform:translateX(105%)}}
+/* 02: a directional signal travelling across the entire canvas. */
+[data-theme-effect=prism] .theme-shutter::before{opacity:1;background:linear-gradient(112deg,var(--plate-a) 8%,var(--plate-b) 47%,var(--plate-c) 92%);animation:theme-prism var(--shutter-time) var(--ease) both}
+[data-theme-effect=prism] .theme-shutter::after{opacity:1;inset:0 auto 0 0;width:8px;background:var(--plate-line);animation:theme-prism-edge var(--shutter-time) var(--ease) both}
+@keyframes theme-prism{0%{transform:translateX(-102%)}42%,58%{transform:translateX(0)}100%{transform:translateX(102%)}}
+@keyframes theme-prism-edge{0%{transform:translateX(-12px);opacity:0}20%{opacity:.8}43%,57%{transform:translateX(calc(100vw - 8px));opacity:0}100%{transform:translateX(102vw);opacity:0}}
+/* 03: top and bottom circuit panels, distinct from the route curtain. */
+[data-theme-effect=gate] .theme-shutter::before{opacity:1;clip-path:polygon(0 0,100% 0,100% 45%,55% 57%,0 54%);background:linear-gradient(100deg,var(--plate-a),var(--plate-b));animation:theme-gate-top var(--shutter-time) var(--ease) both}
+[data-theme-effect=gate] .theme-shutter::after{opacity:1;clip-path:polygon(0 49%,55% 52%,100% 40%,100% 100%,0 100%);background:linear-gradient(100deg,var(--plate-c),var(--plate-b));animation:theme-gate-bottom var(--shutter-time) var(--ease) both}
+@keyframes theme-gate-top{0%{transform:translateY(-105%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-105%)}}
+@keyframes theme-gate-bottom{0%{transform:translateY(105%)}42%,58%{transform:translateY(0)}100%{transform:translateY(105%)}}
+/* 04: chromatic, position-stable dissolve, also the lower-motion adaptation. */
+[data-theme-effect=fade] .theme-shutter::before{animation:theme-chroma var(--shutter-time) ease-in-out both}
+@keyframes theme-chroma{0%,100%{opacity:0}42%,58%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .theme-changing .theme-shutter::before{inset:0;clip-path:none;transform:none;animation:theme-chroma var(--shutter-time) ease-in-out both}
+ .theme-changing .theme-shutter::after{animation:none;opacity:0}
 }

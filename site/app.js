@@ -1,10 +1,30 @@
 (()=>{
  const root=document.documentElement,theme=document.querySelector(".theme");
  const syncTheme=()=>{const light=root.dataset.theme==="light";if(theme){theme.setAttribute("aria-label","Switch to "+(light?"dark":"light")+" theme");theme.querySelector(".theme-label").textContent=light?"Light":"Dark"}};
- let themeTimer=0;
- const stopThemeMotion=()=>{clearTimeout(themeTimer);root.classList.remove("theme-changing")};
- const changeTheme=()=>{const next=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=next;try{localStorage.setItem("atlas-theme",next)}catch{}syncTheme()};
- if(theme){theme.hidden=false;syncTheme();theme.addEventListener("click",()=>{const r=theme.getBoundingClientRect();root.style.setProperty("--theme-x",r.x+r.width/2+"px");root.style.setProperty("--theme-y",r.y+r.height/2+"px");stopThemeMotion();changeTheme();root.classList.add("theme-changing");themeTimer=setTimeout(stopThemeMotion,650)})}
+ const transitionStyles=new Set(["shutter","prism","gate","fade"]);
+ const preview=document.querySelector(".theme-preview"),previewButtons=[...document.querySelectorAll("[data-theme-preview]")],shutter=document.querySelector(".theme-shutter");
+ let selectedStyle="fade",pendingTheme=null,themeSwapTimer=0,themeEndTimer=0;
+ try{const saved=sessionStorage.getItem("ma-theme-preview");if(transitionStyles.has(saved))selectedStyle=saved}catch{}
+ const applyTheme=next=>{root.dataset.theme=next;try{localStorage.setItem("atlas-theme",next)}catch{}syncTheme()};
+ const commitTheme=()=>{if(pendingTheme){const next=pendingTheme;pendingTheme=null;applyTheme(next)}};
+ const stopThemeMotion=()=>{clearTimeout(themeSwapTimer);clearTimeout(themeEndTimer);commitTheme();root.classList.remove("theme-changing");delete root.dataset.themeEffect;delete root.dataset.themeTarget};
+ const syncPreview=()=>previewButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themePreview===selectedStyle)));
+ const playTheme=style=>{
+   stopThemeMotion();
+   selectedStyle=transitionStyles.has(style)?style:"fade";try{sessionStorage.setItem("ma-theme-preview",selectedStyle)}catch{}syncPreview();
+   pendingTheme=root.dataset.theme==="light"?"dark":"light";
+   root.dataset.themeEffect=selectedStyle;root.dataset.themeTarget=pendingTheme;
+   // A single style flush at user input restarts an interrupted animation without cloning the page.
+   if(shutter)void shutter.offsetWidth;
+   root.classList.add("theme-changing");
+   themeSwapTimer=setTimeout(commitTheme,410);
+   themeEndTimer=setTimeout(stopThemeMotion,850);
+ };
+ if(theme){theme.hidden=false;syncTheme();theme.addEventListener("click",()=>playTheme(selectedStyle))}
+ if(preview){preview.hidden=false;syncPreview();previewButtons.forEach(b=>b.addEventListener("click",()=>playTheme(b.dataset.themePreview)))}
+ // Never lose an intended theme change on a navigation or backgrounding during the shutter.
+ addEventListener("pagehide",stopThemeMotion);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopThemeMotion()});
  let scrollScheduled=false;
  const updateProgress=()=>{scrollScheduled=false;const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty("--scroll-progress",(max>0?Math.min(1,Math.max(0,scrollY/max)):0).toFixed(4))};
  const scheduleProgress=()=>{if(!scrollScheduled){scrollScheduled=true;requestAnimationFrame(updateProgress)}};

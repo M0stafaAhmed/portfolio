@@ -35,7 +35,8 @@ test('independent route and fragment oracle, unique IDs, and navigation recovery
  assert.deepEqual(paths.map(p=>p.slice(5)).sort(),expected.sort());
  for(const p of paths){const html=readFileSync(p,'utf8'),ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,p+' duplicate IDs');for(const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)){if(!href.startsWith('/')&&!href.startsWith('#'))continue;const [route,fragment]=href.split('#');let target=route?'dist'+route+(route.endsWith('/')?'index.html':''):p;assert.ok(existsSync(target),p+' target '+href);if(fragment){const targetIds=[...readFileSync(target,'utf8').matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.ok(targetIds.includes(decodeURIComponent(fragment)),p+' fragment '+href)}}}
  const app=readFileSync('dist/assets/app.js','utf8'),css=readFileSync('dist/assets/styles.css','utf8');
- assert.match(css,/\.theme-changing::after\{[^}]*pointer-events:none/);
+ assert.match(css,/\.theme-shutter\{[^}]*pointer-events:none/);
+ assert.match(css,/\.theme-shutter::before,\.theme-shutter::after\{[^}]*pointer-events:none/);
  assert.match(app,/event\.preventDefault\(\);stopThemeMotion\(\)/);
  assert.doesNotMatch(app,/startViewTransition/);
  assert.match(app,/if\(event\.persisted\)reset\(\)/);
@@ -61,4 +62,31 @@ test('visibility scheduler preserves visible motion and resumes offscreen target
  // No IntersectionObserver: still visible, CSS remains default motion.
  root.classList.remove('motion-managed');env.window={};runInNewContext(readFileSync('dist/assets/app.js','utf8'),env);assert.ok(!root.classList.contains('motion-managed'));
  const css=readFileSync('dist/assets/styles.css','utf8');assert.match(css,/\.motion-managed \.project-art:not\(\.motion-near\) \.art-signal/);assert.match(css,/animation-play-state:paused/);assert.match(css,/transition:transform 160ms/);assert.match(css,/curtain-out 340ms/);
+});
+
+test('four independent theme previews, complete palette swap and interrupted-navigation recovery',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const cls=new Set(),root={dataset:{theme:'dark'},classList:{add:x=>cls.add(x),remove:x=>cls.delete(x),toggle:(x,on)=>on?cls.add(x):cls.delete(x)},style:{setProperty(){}},scrollHeight:1200};
+ const control=(style)=>({dataset:{themePreview:style},hidden:true,events:{},attributes:{},setAttribute(n,v){this.attributes[n]=v},addEventListener(n,fn){this.events[n]=fn},querySelector(){return {textContent:''}}});
+ const button=control(),previews=['shutter','prism','gate','fade'].map(control),strip={hidden:true},shutter={offsetWidth:100};
+ const handlers={},winHandlers={};const timers=new Map();let seq=0,now=0;
+ const set=(cb,delay)=>{timers.set(++seq,{cb,t:now+delay});return seq};
+ const clear=id=>timers.delete(id);
+ const advance=ms=>{const stop=now+ms;for(;;){const next=[...timers].filter(([,v])=>v.t<=stop).sort((a,b)=>a[1].t-b[1].t)[0];if(!next)break;timers.delete(next[0]);now=next[1].t;next[1].cb()}now=stop};
+ const state=new Map(),session=new Map();const storage=m=>({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)});
+ const location={href:'https://example.test/',origin:'https://example.test',pathname:'/',search:'',assign:u=>{location.href=u}};
+ const doc={documentElement:root,hidden:false,querySelector:s=>({'.theme':button,'.theme-preview':strip,'.theme-shutter':shutter}[s]??null),querySelectorAll:s=>s==='[data-theme-preview]'?previews:[],addEventListener:(n,f)=>(handlers[n]??=[]).push(f)};
+ runInNewContext(readFileSync('dist/assets/app.js','utf8'),{document:doc,window:{},location,URL,localStorage:storage(state),sessionStorage:storage(session),innerHeight:900,scrollY:0,setTimeout:set,clearTimeout:clear,requestAnimationFrame:()=>1,matchMedia:()=>({matches:false}),addEventListener:(n,f)=>(winHandlers[n]??=[]).push(f)});
+ assert.equal(strip.hidden,false);assert.equal(button.hidden,false);
+ for(const p of previews){const before=root.dataset.theme;p.events.click();assert.equal(root.dataset.themeEffect,p.dataset.themePreview);assert.ok(cls.has('theme-changing'));assert.equal(root.dataset.theme,before);advance(410);assert.notEqual(root.dataset.theme,before);assert.equal(state.get('atlas-theme'),root.dataset.theme);advance(440);assert.ok(!cls.has('theme-changing'));assert.equal(root.dataset.themeEffect,undefined)}
+ // Immediate navigation commits target before normal route departure, rather than swallowing a click.
+ previews[0].events.click();const target=root.dataset.themeTarget;
+ let prevented=false;const link={href:'https://example.test/projects/',hasAttribute:()=>false,target:''};
+ handlers.click[0]({target:{closest:()=>link},button:0,preventDefault:()=>{prevented=true}});
+ assert.ok(prevented);assert.equal(root.dataset.theme,target);assert.ok(!cls.has('theme-changing'));advance(160);assert.equal(location.href,link.href);
+ // Two rapid activations produce two intended theme changes, only the last cover survives.
+ const initial=root.dataset.theme;previews[1].events.click();previews[2].events.click();assert.equal(root.dataset.themeEffect,'gate');advance(850);assert.equal(root.dataset.theme,initial);assert.ok(!cls.has('theme-changing'));
+ const html=readFileSync('dist/index.html','utf8'),css=readFileSync('dist/assets/styles.css','utf8');for(const id of ['shutter','prism','gate','fade']){assert.match(html,new RegExp('data-theme-preview="'+id+'"'));assert.match(css,new RegExp('data-theme-effect='+id))}
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{[^]*?animation:theme-chroma/);
+ for(const p of paths){const page=readFileSync(p,'utf8');assert.match(page,/class="theme-shutter" aria-hidden="true"/);if(p!=='dist/index.html')assert.doesNotMatch(page,/data-theme-preview=/)}
 });
