@@ -35,7 +35,8 @@ test('independent route and fragment oracle, unique IDs, and navigation recovery
  assert.deepEqual(paths.map(p=>p.slice(5)).sort(),expected.sort());
  for(const p of paths){const html=readFileSync(p,'utf8'),ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,p+' duplicate IDs');for(const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)){if(!href.startsWith('/')&&!href.startsWith('#'))continue;const [route,fragment]=href.split('#');let target=route?'dist'+route+(route.endsWith('/')?'index.html':''):p;assert.ok(existsSync(target),p+' target '+href);if(fragment){const targetIds=[...readFileSync(target,'utf8').matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.ok(targetIds.includes(decodeURIComponent(fragment)),p+' fragment '+href)}}}
  const app=readFileSync('dist/assets/app.js','utf8'),css=readFileSync('dist/assets/styles.css','utf8');
- assert.match(css,/::view-transition\{pointer-events:none\}/);
- assert.match(app,/event\.preventDefault\(\);activeThemeTransition\?\.skipTransition\(\)/);
+ assert.match(css,/\.theme-changing::after\{[^}]*pointer-events:none/);
+ assert.match(app,/event\.preventDefault\(\);stopThemeMotion\(\)/);
+ assert.doesNotMatch(app,/startViewTransition/);
  assert.match(app,/if\(event\.persisted\)reset\(\)/);
 });

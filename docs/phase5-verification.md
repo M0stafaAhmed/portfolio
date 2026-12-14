@@ -13,3 +13,6 @@ Thinking sources retrieved from main: SW-ARCH-01 (bece824a), SW-TEST-01 (53b80a6
 
 ## Remaining gates
 Retest repair on exact preview. External links, contact links, actual missing-route status and recovery, keyboard focus/accessibility and theme contrast, mobile viewport and other browsers, controlled repeated cold/warm timings and real device animation quality. Local Chromium launcher is present but executable missing, so local Playwright responsive/benchmark testing initially blocked; cloud desktop provides only observed browser evidence. No release approval yet.
+
+## Immediate theme/navigation retest
+The first candidate (a1793eeaa70efe80da27bff65491b41c758139a3, deployment dpl_CEpGshg4wmnPhEVx3sZUrH7rx6N2) still swallowed the immediate Home click; after the transition settled it worked. Static success is not runtime success. Replaced snapshot-based theme transition with a non-interactive, decorative radial reveal (650 ms) and selected surface/color easing (240 ms). Theme storage, shared shell, route curtain, and regular links are unchanged. The animation is visually different from the previous snapshot wipe. Retest exact new preview before closing defect.
