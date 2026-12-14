@@ -87,6 +87,11 @@ test('four independent theme previews, complete palette swap and interrupted-nav
  // Two rapid activations produce two intended theme changes, only the last cover survives.
  const initial=root.dataset.theme;previews[1].events.click();previews[2].events.click();assert.equal(root.dataset.themeEffect,'gate');advance(850);assert.equal(root.dataset.theme,initial);assert.ok(!cls.has('theme-changing'));
  const html=readFileSync('dist/index.html','utf8'),css=readFileSync('dist/assets/styles.css','utf8');for(const id of ['shutter','prism','gate','fade']){assert.match(html,new RegExp('data-theme-preview="'+id+'"'));assert.match(css,new RegExp('data-theme-effect='+id))}
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{[^]*?animation:theme-chroma/);
+ // Explicitly selected previews must stay distinct even on systems with reduced motion.
+ // Chroma Fade remains the default/opt-in lower-motion choice.
+ assert.doesNotMatch(css,/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/);
+ const expectedAnimations={shutter:'theme-shutter-left',prism:'theme-prism',gate:'theme-gate-top',fade:'theme-chroma'};
+ for(const [id,animation] of Object.entries(expectedAnimations)){const selector='[data-theme-effect='+id+'] .theme-shutter::before';const rule=css.slice(css.indexOf(selector),css.indexOf('}',css.indexOf(selector)));assert.ok(rule.includes('animation:'+animation+' '),id+' must retain its own animation');}
+ assert.match(readFileSync('dist/assets/app.js','utf8'),/let selectedStyle="fade"/);
  for(const p of paths){const page=readFileSync(p,'utf8');assert.match(page,/class="theme-shutter" aria-hidden="true"/);if(p!=='dist/index.html')assert.doesNotMatch(page,/data-theme-preview=/)}
 });

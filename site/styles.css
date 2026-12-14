@@ -133,10 +133,8 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
 [data-theme-effect=gate] .theme-shutter::after{opacity:1;clip-path:polygon(0 49%,55% 52%,100% 40%,100% 100%,0 100%);background:linear-gradient(100deg,var(--plate-c),var(--plate-b));animation:theme-gate-bottom var(--shutter-time) var(--ease) both}
 @keyframes theme-gate-top{0%{transform:translateY(-105%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-105%)}}
 @keyframes theme-gate-bottom{0%{transform:translateY(105%)}42%,58%{transform:translateY(0)}100%{transform:translateY(105%)}}
-/* 04: chromatic, position-stable dissolve, also the lower-motion adaptation. */
+/* 04: chromatic, position-stable dissolve. This is the initial default;
+   choosing any preview is an explicit session-level motion choice.
+   Do not replace a chosen comparison animation with a different one. */
 [data-theme-effect=fade] .theme-shutter::before{animation:theme-chroma var(--shutter-time) ease-in-out both}
 @keyframes theme-chroma{0%,100%{opacity:0}42%,58%{opacity:1}}
-@media(prefers-reduced-motion:reduce){
- .theme-changing .theme-shutter::before{inset:0;clip-path:none;transform:none;animation:theme-chroma var(--shutter-time) ease-in-out both}
- .theme-changing .theme-shutter::after{animation:none;opacity:0}
-}
