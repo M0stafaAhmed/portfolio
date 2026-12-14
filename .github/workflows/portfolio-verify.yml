@@ -1,7 +1,7 @@
 name: MA Signal portfolio verification
 on:
   push:
-    branches: ['main', 'design/kinetic-portfolio-review']
+    branches: ['main', 'design/kinetic-portfolio-review', 'performance/font-payload']
   pull_request:
     branches: ['main']
   workflow_dispatch:
