@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.mjs && node --test tests/site.test.mjs",
+  "buildCommand": "node build.mjs && node --test tests/site.test.mjs && node qa/build-viewport-qa.mjs",
   "outputDirectory": "dist",
   "framework": null
 }
