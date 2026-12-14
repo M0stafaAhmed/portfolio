@@ -11,3 +11,4 @@
 @keyframes review-out{to{opacity:.25;transform:translateY(-5px)}}
 @keyframes review-in{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:0s}}
+.case-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,39%);gap:32px;align-items:center}.case-hero-copy{min-width:0}.case-hero h1{max-width:100%}.case-hero .project-art{min-height:235px;height:100%;max-width:none;margin:0}.case-hero .project-art>svg{object-fit:cover}.case-hero .art-mark{width:90px;height:98px}.case-hero .art-mark svg{width:62px;height:68px}@media(max-width:650px){.case-hero{grid-template-columns:1fr;gap:18px}.case-hero .project-art{min-height:150px;height:150px}.case-hero .art-mark{width:60px;height:66px}.case-hero .art-mark svg{width:40px;height:45px}}
