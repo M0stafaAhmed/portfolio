@@ -7,6 +7,14 @@ export const mark=d=>'<svg viewBox="0 0 48 54" fill="none" stroke="currentColor"
 export const arrow=()=>'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>';
 export const brandMark=()=>'<svg class="brand-glyph" viewBox="0 0 80 44" fill="none" aria-hidden="true"><path d="M4 39V5l19 19L42 5v34M48 39 63 5l15 34M54 25h18" stroke="currentColor" stroke-width="6" stroke-linejoin="bevel"/></svg>';
 const diagrams={
+'nyx':['LOCAL MODEL','INFERENCE','EVALUATION'],
+'nyx-decision-model':['LABELED PAIRS','FINE-TUNING','RANKING'],
+'alice-cognitive-architecture':['CONTEXT','STATE MODEL','REVIEW'],
+'thinking-framework':['DOMAINS','METHODS','RETRIEVAL'],
+'agent-workflow':['TASK','CONTEXT','VERIFICATION'],
+'alice-local-integration':['LOCAL RUNTIME','MESSAGE','RECEIPT'],
+'alice-world-simulation':['TICK','STATE','EVENT LOG'],
+'ai-traffic-systems':['VISION','VEHICLE','RECORD'],
 '0xfieldbook':['FIELD NOTES','INDEX','SEARCH'],
 'pwnref':['REFERENCE','CATALOG','PLAYBOOKS'],
 'testcraft':['LEARN','PRACTICE','PROGRESS'],
@@ -18,6 +26,14 @@ const diagrams={
 'logspire':['LOG SOURCES','FILTER','CONTEXT']
 };
 const diagramsPaths={
+'nyx':'<rect x="110" y="30" width="100" height="91" rx="8"/><path d="M122 43h76v35h-76zM129 60h13l7-7 12 14 9-7h18M122 89h76M128 101h8m12 0h8m12 0h8m12 0h8"/>',
+'nyx-decision-model':'<path d="M105 40h28m-28 24h28m-28 24h28m0-48 37 24m-37 0h37m-37 24 37-24m0 0 35-24m-35 24h35m-35 0 35 24"/><g fill="currentColor"><circle cx="133" cy="40" r="4"/><circle cx="133" cy="64" r="4"/><circle cx="133" cy="88" r="4"/><circle cx="170" cy="64" r="5"/><circle cx="205" cy="40" r="4"/><circle cx="205" cy="64" r="4"/><circle cx="205" cy="88" r="4"/></g><path d="M105 111h110" stroke-dasharray="3 5"/>',
+'alice-cognitive-architecture':'<path d="M160 30 201 53v46l-41 23-41-23V53Z M160 30v46l41 23M119 53l41 23v46M160 76l41-23m-41 23-41 23"/><circle cx="160" cy="76" r="8"/><circle cx="160" cy="30" r="3" fill="currentColor"/><circle cx="201" cy="53" r="3" fill="currentColor"/>',
+'thinking-framework':'<rect x="139" y="27" width="42" height="23" rx="3"/><path d="M160 50v16M115 66h90m-90 0v13m45-13v13m45-13v13"/><rect x="100" y="79" width="30" height="25" rx="3"/><rect x="145" y="79" width="30" height="25" rx="3"/><rect x="190" y="79" width="30" height="25" rx="3"/><path d="M117 106v14m43-14v14m45-14v14"/>',
+'agent-workflow':'<rect x="100" y="45" width="35" height="55" rx="4"/><rect x="143" y="45" width="35" height="55" rx="4"/><rect x="186" y="45" width="35" height="55" rx="4"/><path d="M135 72h8m35 0h8m-78-14h18m-18 10h18m33 1h10m25 8 7 7 15-18"/>',
+'alice-local-integration':'<rect x="99" y="44" width="47" height="44" rx="5"/><rect x="174" y="44" width="47" height="44" rx="5"/><path d="M111 98h24m51 0h24M122 89v9m76-9v9M146 58h28m-7-6 7 6-7 6m7 14h-28m7-6-7 6 7 6"/>',
+'alice-world-simulation':'<path d="m110 70 50-29 50 29-50 29-50-29Zm0 0v25l50 29 50-29V70m-50 29v25M135 56l50 29m0-29-50 29M160 41v-17"/><circle cx="160" cy="24" r="4" fill="currentColor"/>',
+'ai-traffic-systems':'<rect x="109" y="37" width="102" height="76" rx="5"/><path d="M122 50h11m-11 0v11m76-11h-11m11 0v11M122 100v-11m0 11h11m65 0h-11m11 0v-11M132 83l10-22h36l10 22v9h-56zM138 78h44"/><circle cx="143" cy="89" r="4"/><circle cx="177" cy="89" r="4"/>',
 '0xfieldbook':'<path d="M118 28h45l18 18v74h-63zM163 28v18h18M127 59h43m-43 10h34m-34 10h42"/><circle cx="192" cy="91" r="15"/><path d="m203 102 15 15"/>',
 'pwnref':'<rect x="114" y="29" width="92" height="88" rx="6"/><path d="M114 48h92m-69 0v69M147 64h47m-47 15h39m-39 15h44"/>',
 'testcraft':'<path d="M104 78h32l16-18 18 34 17-24h31"/><circle cx="104" cy="78" r="7"/><circle cx="218" cy="70" r="7"/><path d="M136 112h54M136 40h54" stroke-dasharray="4 4"/>',

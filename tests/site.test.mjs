@@ -11,3 +11,11 @@ test('signature identity, motion and verified contact wiring',()=>{
  assert.match(app,/location\.assign/);assert.match(app,/IntersectionObserver/);assert.match(app,/pageshow/);
  for(const p of paths){const html=readFileSync(p,'utf8');assert.match(html,/class="route-curtain"/);assert.match(html,/class="ambient"/)}
 });
+test('AI research inventory preserves access and evidence boundaries',()=>{
+ const work=readFileSync('dist/projects/index.html','utf8');
+ const projectIds=['nyx','nyx-decision-model','alice-cognitive-architecture','thinking-framework','agent-workflow','alice-local-integration','alice-world-simulation','ai-traffic-systems'];
+ assert.equal((work.match(/data-domain="ai"/g)||[]).length,projectIds.length+1);
+ for(const id of projectIds){const p=readFileSync('dist/projects/'+id+'/index.html','utf8');assert.match(p,/class="access-tag"/,id);assert.match(p,/Source not publicly available/,id);assert.doesNotMatch(p,/href="https:\/\/github\.com\/M0stafaAhmed\/(?:ChatGPT-Human-Brain|ChatGPT-Thinking|Codex-Brain|Codex-Thinking|Alice-World)/i,id)}
+ const home=readFileSync('dist/index.html','utf8');assert.match(home,/href="\/projects\/nyx\/"/);
+ const ai=readFileSync('dist/expertise/index.html','utf8');assert.match(ai,/Access labels describe source availability/);
+});
