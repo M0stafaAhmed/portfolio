@@ -7,9 +7,9 @@
 .case-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,39%);gap:32px;align-items:center}.case-hero-copy{min-width:0}.case-hero h1{max-width:100%}.case-hero .project-art{min-height:235px;height:100%;max-width:none;margin:0}.case-hero .project-art>svg{object-fit:cover}.case-hero .art-mark{width:90px;height:98px}.case-hero .art-mark svg{width:62px;height:68px}@media(max-width:650px){.case-hero{grid-template-columns:1fr;gap:18px}.case-hero .project-art{min-height:150px;height:150px}.case-hero .art-mark{width:60px;height:66px}.case-hero .art-mark svg{width:40px;height:45px}}
 
 /* MA / SIGNAL — original typography, visual identity and motion layer */
-@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/space-grotesk-bold.woff") format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-regular.woff") format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/space-grotesk-bold-a257f5b036.woff") format("woff");font-weight:700;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-2193,U+25A0-25FF}
+@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-regular-c1c2b86bdd.woff") format("woff");font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-2193,U+25A0-25FF}
+@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-bold-5641b5d26d.woff") format("woff");font-weight:700;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-2193,U+25A0-25FF}
 :root{--bg:#080919;--panel:#131326;--panel2:#1a1b33;--text:#f5f3fc;--muted:#b7b8cf;--sub:#a3a5be;--line:#34334f;--accent:#c7a0ff;--primary:#9f72f6;--primary-ink:#130b26;--security:#c7a0ff;--systems:#72d8ef;--ai:#78dfba;--nav:#080919e8;--art-bg:#11132a;--signature:linear-gradient(115deg,#b384ff 5%,#86a7ff 34%,#49d7e4 72%,#f3a2c9);--ease:cubic-bezier(.22,.72,.18,1)}
 :root[data-theme=light]{--bg:#f4f3fa;--panel:#fff;--panel2:#e8e7f4;--text:#191b36;--muted:#46506a;--sub:#55607a;--line:#cbcbe2;--accent:#6937ae;--primary:#6a39b0;--primary-ink:#fff;--security:#7740a5;--systems:#126383;--ai:#176a50;--nav:#f4f3faed;--art-bg:#e9eaf8;--signature:linear-gradient(115deg,#7944b9,#355caa 48%,#087c8b 80%,#a53975)}
 body{font-family:"DM Sans",system-ui,sans-serif;isolation:isolate}
