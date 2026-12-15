@@ -185,3 +185,13 @@ body[data-route="/projects/"] #project-grid{grid-template-columns:repeat(2,minma
  .site-header nav a:first-child:before{left:0}
  .site-header nav a:last-child:before{right:0}
 }
+
+/* Clearer hero actions, direct CV access, and a gapless repeated ticker. */
+.atlas-home .home-actions{margin-top:22px;gap:18px}
+.atlas-home .hero-cv{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--text);font-weight:700;text-decoration:none}
+.atlas-home .hero-cv:hover{color:var(--accent)}
+.atlas-home .hero-meta{margin-top:22px}
+.contact-actions{margin-top:22px;gap:14px}
+.signal-marquee-track{gap:0;animation-duration:31s}
+.signal-marquee-track span{display:block;flex:0 0 auto;padding-right:0}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
