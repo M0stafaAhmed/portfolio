@@ -21,7 +21,7 @@ Vercel serves only `dist/`. The build produces 24 pages and local assets; no ext
 Historical original and rejected orbital/scene-lab source, assets and experiments remain in repository history/source for provenance; none is copied to the deployed build. The historical asset/scene workflows remain restricted to their development branch; they are not the active product gate.
 
 ## Professional evidence
-Project access labels distinguish public, private and local work; private case studies provide high-level explanations without distributing private source, logs, datasets or model weights. Published metrics are source-backed snapshots with limitations, not independent new benchmarks. Design and font references are accessible on the credits page.
+Project access labels distinguish public, private and local work; private case studies provide high-level explanations without distributing private source, logs, datasets or model weights. Published metrics are source-backed snapshots with limitations, not independent new benchmarks.
 
 ## Release
 Review-branch previews are separate from production. Run current static/browser checks, review the exact candidate, and obtain owner approval before merging. Browser lab timing is not a physical-device or GPU benchmark.
