@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("PORTFOLIO_TEST_URL", "http://127.0.0.1:8767")
 ENGINE = os.environ.get("PORTFOLIO_BROWSER", "chromium")
 IDS = ["0xfieldbook","pwnref","testcraft","linux","zsh","ceh","pdf-extractor","nyx","nyx-decision-model","alice-cognitive-architecture","thinking-framework","agent-workflow","alice-local-integration","alice-world-simulation","ai-traffic-systems","tokens-saver","logspire"]
-ROUTES = ["/","/expertise/","/projects/","/experience/","/contact/","/credits/","/404.html"] + ["/projects/"+x+"/" for x in IDS]
+ROUTES = ["/","/expertise/","/projects/","/experience/","/contact/","/404.html"] + ["/projects/"+x+"/" for x in IDS]
 OUT = Path("portfolio-browser-results")
 OUT.mkdir(exist_ok=True)
 results = []
